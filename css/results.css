@@ -348,3 +348,4 @@
 .cx-met summary { cursor: pointer; font: 700 14px var(--head); color: var(--teal); }
 .cx-met ul { margin: 10px 0 0; padding-left: 20px; display: grid; gap: 8px; font-size: 14px; line-height: 1.5; color: var(--ink); }
 @media (max-width: 720px) { .cx-sum { grid-template-columns: 1fr; } }
+.hx-grid > .hx:last-child:nth-child(odd) { grid-column: 1 / -1; }

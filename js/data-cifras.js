@@ -21,6 +21,7 @@ window.CC_CIFRAS = {
     resultados: [
       { k: "Posición general en el IDIC (2021)", p: 7 },
       { k: "Posición en el IDC (2022)", p: 7 },
+      { k: "Posición en el IDC (2026)", p: 8, nota: "último dato" },
       { k: "Eficiencia de la innovación (resultados ÷ insumos)", p: 18, nota: "razón de 0,629" }
     ],
     lectura: "Caldas está entre los primeros del país formando investigadores, acreditando universidades y patentando, pero cae al puesto 18 cuando se mide cuánto de ese conocimiento se convierte en empresas, exportaciones y productividad."

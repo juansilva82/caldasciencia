@@ -54,7 +54,7 @@ window.CC_DATA = {
         titulo: "Sostenibilidad Ambiental",
         color: "var(--lime)",
         tag: "Biointeligencia & Economía Circular",
-        descripcion: "Consolidar a Caldas como territorio biointeligente. Proteger las cuencas abastecedoras, transitar hacia energías limpias, valorizar la biomasa agroindustrial y fomentar modelos de economía circular certificados.",
+        descripcion: "Es el pilar donde peor le va a Caldas en el Índice Departamental de Competitividad 2026 (puesto 23 de 33). Consolidar a Caldas como territorio biointeligente. Proteger las cuencas abastecedoras, transitar hacia energías limpias, valorizar la biomasa agroindustrial y fomentar modelos de economía circular certificados.",
         preguntaClave: "¿Cómo producimos conocimiento protegiendo el capital natural y la riqueza ecosistémica?",
         impactoEsperado: "Proyectos activos de economía circular, protección de fuentes hídricas y transición energética en el aparato productivo."
       }
@@ -323,7 +323,7 @@ window.CC_DATA = {
     ["Asignar fuentes financieras a líneas huérfanas.", "Garantizar instrumentos de financiación para economía creativa (L-3), gestión de tierras (L-7) y pacto circular (L-10).", "Sostenibilidad Financiera", "Preguntas 2 y 3"]
   ],
 
-  actores: [
+  tiposActor: [
     "Institución de educación superior",
     "Centro de investigación o desarrollo tecnológico",
     "Empresa",
@@ -331,7 +331,8 @@ window.CC_DATA = {
     "Entidad pública departamental",
     "Alcaldía o entidad municipal",
     "Entidad pública nacional",
-    "Organización social o comunitaria"
+    "Organización social o comunitaria",
+    "Autoridad u organización ambiental"
   ],
 
   subregiones: [
@@ -433,7 +434,7 @@ window.CC_DATA = {
   p5c: ["Trimestral", "Semestral", "Anual"],
   p5d: ["Sí, estamos en disposición de firmarlo", "No por el momento", "Depende del tipo de datos"],
 
-  /* ===== Cuádruple Hélice: síntesis de entrevistas, mesas y consulta =====
+  /* ===== Quíntuple Hélice: síntesis de entrevistas, mesas y consulta =====
      tipos: tipos de actor de la consulta que se agrupan en cada hélice (el «Otro» se clasifica con palabras clave).
      Las citas son textuales y anónimas (Ley 1581 de 2012). Fuentes: mesa focal de validación con empresarios TIC
      (Producto P-01), mapeo del CODECTI (P-01, tabla 4), diagnóstico de capacidades y brechas (P-02)
@@ -474,7 +475,7 @@ window.CC_DATA = {
     {
       k: "estado", nombre: "Estado", icono: "🏛️", color: "#12294a", soft: "#e6ebf2",
       tipos: ["Entidad pública departamental", "Alcaldía o entidad municipal", "Entidad pública nacional"],
-      clave: /alcald|gobernaci|secretar|ministerio|entidad p[uú]blica|municipio|corpocaldas/i,
+      clave: /alcald|gobernaci|secretar|ministerio|entidad p[uú]blica|municipio/i,
       rol: "Fija las reglas, financia y convoca: preside el CODECTI.",
       fuerza: "Ordenanza 952 vigente, CONPES departamental 2026–2033 y la Corporación FUTURA aprobada como brazo operador del CODECTI.",
       dice: [
@@ -500,6 +501,21 @@ window.CC_DATA = {
       cita: { t: "El monitoreo en las comunidades y su participación en los pilotos resultan importantes para el ajuste y desempeño de los indicadores.", f: "Líder comunal · consulta" },
       cifras: [["8,5 / 10", "severidad de la brecha de cohesión social y territorial"], ["Trimestral", "frecuencia con la que ofrece reportar datos, por municipio"], ["5", "subregiones fuera de Manizales con poca articulación"]],
       reto: "Baja incidencia real en la priorización de recursos y poca articulación con las cinco subregiones fuera de Manizales."
+    },
+    {
+      k: "ambiente", nombre: "Entorno natural", icono: "🌿", color: "#2f7a3b", soft: "#e5f1e7",
+      tipos: ["Autoridad u organización ambiental"],
+      clave: /ambiental|corpocaldas|parques nacionales|conservaci[oó]n|reserva natural|cuenca|bosque|ecol[oó]gic/i,
+      rol: "La quinta hélice: el agua, la biodiversidad y el suelo de los que depende la riqueza de Caldas. La representan la autoridad ambiental y las organizaciones de conservación.",
+      fuerza: "Caldas controla la deforestación (10.º del país en ese indicador del IDC 2026) y tiene ciencia de punta en café, biodiversidad y gestión del riesgo.",
+      diceLab: "Lo que muestran los datos",
+      dice: [
+        "La sostenibilidad ambiental es el pilar donde peor le va a Caldas en el IDC 2026: puesto 23 de 33.",
+        "Sus indicadores más débiles son la eficiencia en el uso del agua (28.º) y los negocios verdes (22.º).",
+        "Los servicios ecosistémicos solo tienen esquemas convencionales de pago y no hay monitoreo hidroclimático en tiempo real (P-01)."
+      ],
+      cifras: [["23.º", "en sostenibilidad ambiental, entre 33 departamentos (IDC 2026)"], ["2,38 / 10", "en crecimiento verde: negocios y empleos verdes"], ["5 de 14", "líneas del Plan con foco ambiental (L-1, L-2, L-5, L-6, L-10)"]],
+      reto: "Que la autoridad ambiental y las organizaciones de conservación participen en el CODECTI y en las mesas del Plan: entre las entrevistas no hay ninguna con actores de esta hélice."
     }
   ],
 

@@ -117,7 +117,7 @@ window.CC_RESULTS = (function() {
     `).join("")}</div>`;
   }
 
-  /* ================= CUÁDRUPLE HÉLICE ================= */
+  /* ================= QUÍNTUPLE HÉLICE ================= */
   const lineaLbl = k => k === "nueva" ? "Línea nueva" : ((D.lineas.find(l => l.k === k) || {}).lbl || k);
   const lineaTit = k => k === "nueva" ? "Propuesta de línea nueva" : ((D.lineas.find(l => l.k === k) || {}).t || "");
   const rolLbl = k => ((D.roles || []).find(x => x[0] === k) || [k, k])[1];
@@ -167,10 +167,10 @@ window.CC_RESULTS = (function() {
           <div class="hx-nums">${(h.cifras || []).map(([v, l]) => `<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("")}</div>
           <p class="hx-fuerza"><b>Fortaleza.</b> ${esc(h.fuerza)}</p>
           <div>
-            <span class="hx-lab">Lo que dice</span>
+            <span class="hx-lab">${esc(h.diceLab || "Lo que dice")}</span>
             <ul class="hx-dice">${h.dice.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
           </div>
-          <blockquote class="hx-cita"><p>«${esc(h.cita.t)}»</p><cite>${esc(h.cita.f)}</cite></blockquote>
+          ${h.cita ? `<blockquote class="hx-cita"><p>«${esc(h.cita.t)}»</p><cite>${esc(h.cita.f)}</cite></blockquote>` : ""}
           ${h.notas ? `<div class="hx-notas"><span class="hx-lab">Así califican el ecosistema (de 0 a 10)</span>${h.notas.map(([t, v]) => `<div class="hx-nota"><span>${esc(t)}</span><i><em style="width:${v * 10}%"></em></i><b>${v.toFixed(1).replace(".", ",")}</b></div>`).join("")}</div>` : ""}
           ${consulta}
           <p class="hx-reto"><b>El reto.</b> ${esc(h.reto)}</p>
@@ -202,16 +202,16 @@ window.CC_RESULTS = (function() {
     return `
       <section class="hx-wrap" aria-labelledby="h-hx">
         <div class="hx-head">
-          <span class="eyebrow">Quíntuple Hélice · actores</span>
-          <h2 id="h-hx">Lo que dicen la academia, las empresas, el Estado y la sociedad civil</h2>
-          <p>Síntesis de las entrevistas y la mesa focal de validación del diagnóstico, combinada con las respuestas que llegan a esta consulta. ${R.length ? `${nClas} de ${R.length} respuestas se clasifican en ${repr} de las 4 hélices.` : ""}</p>
+          <span class="eyebrow">Quíntuple Hélice</span>
+          <h2 id="h-hx">Lo que dicen la academia, las empresas, el Estado, la sociedad civil y el entorno natural</h2>
+          <p>Síntesis de las entrevistas y la mesa focal de validación del diagnóstico, combinada con las respuestas que llegan a esta consulta. ${R.length ? `${nClas} de ${R.length} respuestas se clasifican en ${repr} de las ${H.length} hélices.` : ""}</p>
           <div class="hx-bar" role="img" aria-label="Respuestas por hélice: ${H.map(h => `${h.nombre} ${por[h.k].length}`).join(", ")}">
             ${H.map(h => `<span style="--hx:${h.color};flex:${Math.max(por[h.k].length, 0.35)}"><i></i>${esc(h.nombre)} · ${por[h.k].length}</span>`).join("")}
           </div>
         </div>
         <div class="hx-grid">${cards}</div>
         ${coinc}
-        <p class="hx-src">Fuentes: mesa focal de validación con empresarios TIC y mapeo del CODECTI (Producto P-01), diagnóstico de capacidades y brechas (Producto P-02) y respuestas de la consulta en línea. Las citas son textuales y anónimas, conforme a la Ley 1581 de 2012. Cada respuesta se ubica en una hélice según el tipo de actor que declaró.</p>
+        <p class="hx-src">Fuentes: mesa focal de validación con empresarios TIC y mapeo del CODECTI (Producto P-01), diagnóstico de capacidades y brechas (Producto P-02), Índice Departamental de Competitividad 2026 (hélice ambiental) y respuestas de la consulta en línea. Las citas son textuales y anónimas, conforme a la Ley 1581 de 2012. Cada respuesta se ubica en una hélice según el tipo de actor que declaró.</p>
       </section>`;
   }
 
@@ -260,7 +260,7 @@ window.CC_RESULTS = (function() {
         </div>
         <div class="ac-sum">
           ${H.map(h => `<div style="--hx:${h.color}"><b>${nH(h.k)}</b><span>${h.icono} ${esc(h.nombre)}</span></div>`).join("")}
-          <p class="ac-alerta"><b>Lectura:</b> ${acad} de ${total} entrevistas son de la academia y solo ${nH("estado")} del Estado y ${nH("sociedad")} de la sociedad civil. Para equilibrar la cuádruple hélice faltan voces de alcaldías, secretarías departamentales, gremios agropecuarios y organizaciones comunitarias.</p>
+          <p class="ac-alerta"><b>Lectura:</b> ${acad} de ${total} entrevistas son de la academia y solo ${nH("estado")} del Estado y ${nH("sociedad")} de la sociedad civil. Para equilibrar la quíntuple hélice faltan voces de alcaldías, secretarías departamentales, gremios agropecuarios y organizaciones comunitarias, y de la hélice ambiental: la autoridad ambiental y las organizaciones de conservación.</p>
         </div>
         <div class="ac-filtros" role="group" aria-label="Filtrar por hélice">
           <button type="button" class="ac-f on" data-f="">Todas · ${A.length}</button>

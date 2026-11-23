@@ -48,3 +48,4 @@
 .am-t tr.bad .am-r b{color:#b8452a}.am-t tr.bad .pb i{background:#b8452a;box-shadow:0 0 0 1px #b8452a}.am-t tr.bad{background:var(--soft-ochre)}
 .am-prop{margin-top:16px;padding:14px 18px;border-radius:14px;background:var(--soft-g);border-left:6px solid #2f7a3b}.am-prop p{margin:6px 0 0;color:var(--ink)}
 @media (max-width:560px){.am{padding:16px}}
+.pr-note{margin:14px 0 0;padding:10px 14px;border-radius:10px;background:var(--soft);font-size:14px;color:var(--ink)}

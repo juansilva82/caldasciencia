@@ -153,7 +153,7 @@ window.CC_SURVEY = (function() {
         <div class="block">
           <h3>A1 · Tipo de actor del ecosistema <span style="color:#b6452c">*</span></h3>
           <div class="checks">
-            ${D.actores.map(a => ck("actor", a, F.actor === a, "radio")).join("")}
+            ${D.tiposActor.map(a => ck("actor", a, F.actor === a, "radio")).join("")}
             <label class="ck other">
               <input type="radio" name="actor" value="__otro"${F.actor === "__otro" ? " checked" : ""}>
               <span>Otro tipo:</span>

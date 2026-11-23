@@ -296,7 +296,7 @@ window.CC_PLAN = {
   /* ---------- P-06, cap. 8: ruta de validación ---------- */
   pasos: [
     ["Envío previo", "El documento llega a los 19 consejeros con 5 días hábiles de anticipación."],
-    ["Mesas por bloque", "Academia, empresa, Estado y sociedad civil revisan las metas."],
+    ["Mesas por bloque", "Academia, empresa, Estado, sociedad civil y actores ambientales revisan las metas."],
     ["Sesión plenaria", "Presentación, deliberación y votación de las 6 decisiones."],
     ["Ajustes", "Matriz de observaciones y versión ajustada del Plan."],
     ["Acta y adopción", "Acta firmada; si no hay quórum, consulta escrita en 5 días hábiles."]
