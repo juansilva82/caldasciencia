@@ -202,7 +202,7 @@ window.CC_RESULTS = (function() {
     return `
       <section class="hx-wrap" aria-labelledby="h-hx">
         <div class="hx-head">
-          <span class="eyebrow">Cuádruple Hélice</span>
+          <span class="eyebrow">Quíntuple Hélice · actores</span>
           <h2 id="h-hx">Lo que dicen la academia, las empresas, el Estado y la sociedad civil</h2>
           <p>Síntesis de las entrevistas y la mesa focal de validación del diagnóstico, combinada con las respuestas que llegan a esta consulta. ${R.length ? `${nClas} de ${R.length} respuestas se clasifican en ${repr} de las 4 hélices.` : ""}</p>
           <div class="hx-bar" role="img" aria-label="Respuestas por hélice: ${H.map(h => `${h.nombre} ${por[h.k].length}`).join(", ")}">
