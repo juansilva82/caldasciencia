@@ -99,8 +99,8 @@ window.CC_PLAN_VIEW = (function () {
         ${shead("01", "pl-h1", "El Plan en cifras", "Lo que se le propone al CODECTI para 2026-2033")}
         <div class="grid5">
           <div class="stat"><b>14</b><span>líneas de la Ordenanza 952 reformuladas</span></div>
-          <div class="stat t"><b>${nInd}</b><span>indicadores de producto y de resultado</span></div>
-          <div class="stat s"><b>${nInd * 3}</b><span>metas a 2027, 2030 y 2033</span></div>
+          <div class="stat t"><b>${nInd + P.macro.length}</b><span>indicadores: ${nInd} de las líneas y ${P.macro.length} macro-indicadores</span></div>
+          <div class="stat s"><b>${P.lineas.length * 3}</b><span>metas escalonadas a 2027, 2030 y 2033</span></div>
           <div class="stat l"><b>${P.iniciativas.length}</b><span>proyectos prioritarios, tres por misión</span></div>
           <div class="stat o"><b>${milM(total)}<small> mil M</small></b><span>de inversión estimada a 2033</span></div>
         </div>
@@ -111,13 +111,13 @@ window.CC_PLAN_VIEW = (function () {
 
     <section class="band" id="pl-metas" aria-labelledby="pl-h2">
       <div class="wrap">
-        ${shead("02", "pl-h2", "Las 14 líneas y sus metas", "Cada línea conserva su nombre legal y recibe objetivo, indicadores y responsables")}
+        ${shead("02", "pl-h2", "Las 14 líneas y sus metas", "Tres misiones (6 + 4 + 4 líneas): cada línea conserva su nombre legal y recibe objetivo, indicadores y responsables")}
         <div class="pl-filt" role="group" aria-label="Filtrar por misión">
           <button type="button" class="on" data-m="">Todas</button>${Object.entries(P.misiones).map(([k, M]) => `<button type="button" data-m="${k}" style="--c:${M.c}"><i></i>${esc(M.t)}</button>`).join("")}
         </div>
         <div class="pl-ls">${P.lineas.map(l => lineCard(P, l)).join("")}</div>
         <p class="muted cf-p">Abra cada línea para ver sus indicadores. «A certificar» indica que la línea base existe pero debe validarla la fuente oficial; «Por levantar», que todavía no hay medición de partida. El avance de cada indicador se publica en el <a href="#seguimiento">tablero de seguimiento</a>.</p>
-        <h3 class="pl-h3">Macro-metas de impacto departamental</h3>
+        <h3 class="pl-h3">Los ${P.macro.length} macro-indicadores departamentales (CONPES 2026-2033)</h3>
         <div class="scroll"><table class="tbl cf-tbl">
           <thead><tr><th>Indicador</th><th>Línea base</th><th>2027</th><th>2030</th><th>2033</th></tr></thead>
           <tbody>${P.macro.map(m => `<tr><td>${esc(m[0])}</td><td class="b">${esc(m[1])}</td><td>${esc(m[2])}</td><td>${esc(m[3])}</td><td><b>${esc(m[4])}</b></td></tr>`).join("")}</tbody>
@@ -151,29 +151,27 @@ window.CC_PLAN_VIEW = (function () {
     </section>
 
 
-    ${P.financiacion ? (() => { const F = P.financiacion, mx = Math.max(...F.bienios.map(b => b[1])); return `
+    ${P.financiacion ? (() => { const F = P.financiacion; return `
     <section class="band" id="pl-fin" aria-labelledby="pl-hf">
       <div class="wrap">
-        ${shead("04", "pl-hf", "¿Cómo se financia?", "Hay recursos, pero Caldas no logra ejecutarlos: la trampa de la absorción")}
-        <p class="cf-lead" style="max-width:86ch">${esc(F.lectura).replace("solo se ha ejecutado el 46,7 %", '<mark class="hl">solo se ha ejecutado el 46,7 %</mark>').replace("«trampa de la absorción»", '<mark class="hl">«trampa de la absorción»</mark>')}</p>
+        ${shead("04", "pl-hf", "¿Cómo se financia?", `${F.instrumentos} instrumentos en cuatro niveles, y una trampa que hay que romper: la de la absorción`)}
+        <p class="cf-lead" style="max-width:86ch">${esc(F.lectura).replace("«trampa de la absorción»", '<mark class="hl">«trampa de la absorción»</mark>').replace("apenas 3 de los 235 proyectos", '<mark class="hl">apenas 3 de los 235 proyectos</mark>')}</p>
         <div class="grid2 pl-fin" style="align-items:start;margin-top:20px">
-          <div class="card"><span class="eyebrow">Regalías para CTeI: asignado frente a ejecutado</span>
-            <div class="pl-bi">${F.bienios.map(b => `<div class="pl-bi-r"><span>${esc(b[0])}</span>
-              <div class="pl-bi-t" role="img" aria-label="${esc(b[0])}: asignado ${mill(b[1])}, ejecutado ${mill(b[2])}"><i class="a" style="width:${b[1] / mx * 100}%"></i><i class="e" style="width:${b[2] / mx * 100}%"></i></div>
-              <b class="${b[3] < 50 ? "low" : ""}">${b[3].toLocaleString("es-CO")} %</b></div>`).join("")}</div>
-            <p class="nt-leg"><span><i style="background:#c9d6e3"></i>Asignado</span><span><i style="background:#12294a"></i>Ejecutado o girado</span><span>% = absorción real</span></p>
-            <p class="muted cf-p">* Bienio 2025-2026 estimado a la fecha de corte del estudio. Al cierre de 2023-2024 quedaron $23.400 millones sin comprometer.</p>
+          <div class="card"><span class="eyebrow">Las regalías para CTeI en cuatro cifras</span>
+            <div class="pl-claves">${F.claves.map(c => `<div><b>${esc(c[0])}</b><span>${esc(c[1])}</span></div>`).join("")}</div>
+            <p class="muted cf-p">Las cifras históricas se contrastan con las apropiaciones definitivas del bienio 2027-2028 al abrir cada convocatoria.</p>
           </div>
-          <div class="card"><span class="eyebrow">De cada 100 ideas de proyecto…</span>
-            <div class="pl-fun">${F.embudo.map((e, i) => `<div style="--w:${e[0]}%"><i>${e[0]}</i><span>${esc(e[1])}</span></div>`).join("")}</div>
-            <p class="muted cf-p">Causas más frecuentes de observación: ${F.causas.map(c => `${c[0]} ${esc(c[1])}`).join("; ")}. La respuesta propuesta es una oficina departamental de estructuración (PMO) con clínica de proyectos MGA.</p>
+          <div class="card"><span class="eyebrow">Por qué se rechazan los proyectos en la revisión documental</span>
+            <div class="pl-causas">${F.causas.map(c => `<div><div class="pl-ca-h"><span>${esc(c[1])}</span><b>${esc(c[0])}</b></div><div class="pl-ca-b"><i style="width:${parseFloat(c[0]) / 40 * 100}%"></i></div></div>`).join("")}</div>
+            <p class="muted cf-p">${esc(F.rubrica)}</p>
           </div>
         </div>
-        <div class="grid4 pl-pil">${F.pilares.map((p, i) => `<div class="card"><span class="cf-num">${i + 1}</span><h4>${esc(p[0])}</h4><small>Certeza ${esc(p[1].toLowerCase())}</small><p>${esc(p[2])}</p></div>`).join("")}</div>
+        <div class="grid4 pl-pil">${F.pilares.map((p, i) => `<div class="card"><span class="cf-num">${i + 1}</span><h4>${esc(p[0])}</h4><small>${esc(p[1])}</small><p>${esc(p[2])}</p></div>`).join("")}</div>
+        <p class="muted cf-p" style="margin-top:10px">Municipios ZOMAC donde aplica Obras por Impuestos: ${esc(F.zomac)}.</p>
         <div class="card pl-sem">
-          <div><span class="eyebrow">Fondo Semilla de Co-Inversión (modelo Yozma)</span>
-            <h3>${mill(F.semilla.total)} para el ${esc(F.semilla.periodo)}</h3>
-            <p>${esc(F.semilla.ticket)} Lo administra un fideicomiso vigilado por la Superfinanciera, con un comité de inversión técnico de cinco miembros.</p></div>
+          <div><span class="eyebrow">Vehículo de capital semilla y co-inversión (modelo Yozma)</span>
+            <h3>${mill(F.semilla.total)} · ${esc(F.semilla.periodo)}</h3>
+            <p>${esc(F.semilla.ticket)} Tendría estructura fiduciaria autónoma y un comité de inversión con mayoría privada independiente.</p></div>
           <div><div class="pl-mbar">${F.semilla.aportes.map((a, i) => `<div style="flex:${a[1]};background:${["#12294a", "#c8892e", "#17839f"][i]}"><b>${Math.round(a[1] / F.semilla.total * 100)} %</b></div>`).join("")}</div>
             <ul class="pl-leg">${F.semilla.aportes.map((a, i) => `<li><i style="background:${["#12294a", "#c8892e", "#17839f"][i]}"></i>${esc(a[0])}<b>${mill(a[1])}</b></li>`).join("")}</ul></div>
         </div>

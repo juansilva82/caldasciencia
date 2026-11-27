@@ -401,3 +401,11 @@ footer .right {
   width: 210px;
 }
 
+/* Productos del convenio (Documentación) */
+.doc-prods { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); gap: 16px; }
+.doc-p { display: grid; gap: 8px; align-content: start; padding: 20px; text-decoration: none; color: inherit; transition: transform .15s ease, box-shadow .15s ease; }
+.doc-p:hover { transform: translateY(-2px); }
+.doc-p b { font: 800 13px var(--head); color: #fff; background: var(--navy); border-radius: 999px; padding: 4px 10px; justify-self: start; }
+.doc-p h3 { font: 700 16px/1.3 var(--head); color: var(--navy); }
+.doc-p p { font-size: 13.5px; line-height: 1.5; color: var(--ink); }
+.doc-p span { font: 600 12px var(--head); color: var(--teal); }

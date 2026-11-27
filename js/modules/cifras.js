@@ -119,26 +119,26 @@ window.CC_CIFRAS_VIEW = (function () {
 
   /* ---------- 10 · Matriz de priorización (SVG) ---------- */
   function matriz(D) {
-    const W = 560, H = 380, L = 48, R = 16, T = 16, B = 44, x0 = 3.5, x1 = 10, y0 = 3.5, y1 = 10;
+    const W = 560, H = 380, L = 48, R = 16, T = 16, B = 44, x0 = 7.2, x1 = 10, y0 = 7.6, y1 = 9.8;
     const sx = v => L + (v - x0) / (x1 - x0) * (W - L - R), sy = v => T + (1 - (v - y0) / (y1 - y0)) * (H - T - B);
-    const ticks = [4, 5, 6, 7, 8, 9, 10];
+    const xt = [7.5, 8, 8.5, 9, 9.5, 10], yt = [8, 8.5, 9, 9.5], f1 = v => String(v).replace(".", ",");
     // desplazamientos de etiqueta para puntos cercanos
-    const off = { "L-13": [-8, -12, "end"], "L-6": [10, 4, "start"], "L-8": [10, 4, "start"], "L-11": [10, 4, "start"], "L-9": [10, 4, "start"], "L-4": [-10, 4, "end"], "L-2": [10, 4, "start"], "L-12": [-10, 4, "end"], "L-1": [-10, 4, "end"], "L-14": [10, 12, "start"], "L-10": [10, 4, "start"], "L-5": [-10, 4, "end"], "L-7": [10, 4, "start"], "L-3": [10, 4, "start"] };
+    const off = { "B-04": [-12, 4, "end"], "B-05": [-12, 4, "end"], "B-01": [12, 4, "start"], "B-13": [12, 4, "start"], "B-02": [-12, 4, "end"], "B-03": [-12, 4, "end"], "B-12": [12, 4, "start"], "B-14": [12, 4, "start"], "B-08": [-12, 4, "end"], "B-06": [-12, 4, "end"], "B-07": [12, 4, "start"], "B-09": [-12, 4, "end"], "B-10": [12, -8, "start"], "B-11": [12, 4, "start"] };
     const pts = D.brechas.map(b => {
       const o = off[b.l] || [10, 4, "start"];
-      return `<g class="mx-p" tabindex="0" data-l="${esc(b.l)}"><circle cx="${sx(b.u)}" cy="${sy(b.i)}" r="9" fill="${PRIO[b.p].c}"><title>${esc(b.l)} · ${esc(b.n)} — impacto ${n1(b.i)}, urgencia ${n1(b.u)}. ${esc(b.b)}</title></circle>
+      return `<g class="mx-p" tabindex="0" data-l="${esc(b.l)}"><circle cx="${sx(b.u)}" cy="${sy(b.i)}" r="9" fill="${PRIO[b.p].c}"><title>${esc(b.l)} · ${esc(b.n)} — índice ${n1(b.s)} sobre 100; impacto ${n1(b.i)}, urgencia ${n1(b.u)}. ${esc(b.b)}</title></circle>
         <text x="${sx(b.u) + o[0]}" y="${sy(b.i) + o[1]}" text-anchor="${o[2]}">${esc(b.l)}</text></g>`;
     }).join("");
     const svg = `<svg viewBox="0 0 ${W} ${H}" class="mx" role="img" aria-label="Matriz de impacto territorial frente a urgencia post-sismo de las 14 brechas">
-      ${ticks.map(t => `<line x1="${sx(t)}" x2="${sx(t)}" y1="${T}" y2="${H - B}" class="g"/><text x="${sx(t)}" y="${H - B + 18}" text-anchor="middle" class="ax">${t}</text>
-        <line x1="${L}" x2="${W - R}" y1="${sy(t)}" y2="${sy(t)}" class="g"/><text x="${L - 8}" y="${sy(t) + 4}" text-anchor="end" class="ax">${t}</text>`).join("")}
+      ${xt.map(t => `<line x1="${sx(t)}" x2="${sx(t)}" y1="${T}" y2="${H - B}" class="g"/><text x="${sx(t)}" y="${H - B + 18}" text-anchor="middle" class="ax">${f1(t)}</text>`).join("")}
+      ${yt.map(t => `<line x1="${L}" x2="${W - R}" y1="${sy(t)}" y2="${sy(t)}" class="g"/><text x="${L - 8}" y="${sy(t) + 4}" text-anchor="end" class="ax">${f1(t)}</text>`).join("")}
       <text x="${(L + W - R) / 2}" y="${H - 6}" text-anchor="middle" class="at">Urgencia de la reconstrucción post-sismo →</text>
       <text transform="translate(13 ${(T + H - B) / 2}) rotate(-90)" text-anchor="middle" class="at">Impacto territorial →</text>
       ${pts}</svg>`;
-    const list = [1, 2, 3].map(p => `<div class="mx-g"><h4 style="--c:${PRIO[p].c}">${PRIO[p].t}</h4>
-      ${D.brechas.filter(b => b.p === p).map(b => `<div class="mx-i" data-l="${esc(b.l)}"><b>${esc(b.l)}</b><div><strong>${esc(b.n)}</strong> · ${esc(b.b)} <span class="tag">${esc(b.ini)}</span></div></div>`).join("")}</div>`).join("");
+    const list = [1, 2, 3].filter(p => D.brechas.some(b => b.p === p)).map(p => `<div class="mx-g"><h4 style="--c:${PRIO[p].c}">${PRIO[p].t}</h4>
+      ${D.brechas.filter(b => b.p === p).map(b => `<div class="mx-i" data-l="${esc(b.l)}"><b>${esc(b.l)}</b><div><strong>${esc(b.n)}</strong> · ${esc(b.b)} <span class="tag">${esc(b.ini)} · ${n1(b.s)}</span></div></div>`).join("")}</div>`).join("");
     return `<div class="mx-wrap"><div class="card mx-c">${svg}
-        <p class="nt-leg">${[1, 2, 3].map(p => `<span><i style="background:${PRIO[p].c};border-radius:50%"></i>${PRIO[p].t}</span>`).join("")}</p></div>
+        <p class="nt-leg">${[1, 2, 3].filter(p => D.brechas.some(b => b.p === p)).map(p => `<span><i style="background:${PRIO[p].c};border-radius:50%"></i>${PRIO[p].t}</span>`).join("")}</p></div>
       <div class="mx-list">${list}</div></div>`;
   }
 
@@ -178,8 +178,8 @@ window.CC_CIFRAS_VIEW = (function () {
         ${semaforo(D)}
         <div class="card cf-plan">
           <div><span class="eyebrow">Plan de Acción 2022 · productos de corto plazo</span>
-            <h3>Los ${P.productos} compromisos para 2022-2025 vencieron y ninguno se cumplió por completo</h3>
-            <p class="muted">La línea base calcula una eficacia global de ${n1(P.eficacia)} %: el ${n1(P.parcialPct)} % de los productos tuvo avances parciales y el ${n1(P.sinPct)} % no se ejecutó. Los empresarios lo llamaron el «efecto plantilla»: metas genéricas que no nombran los activos propios de Caldas, como Cenicafé, BIOS, la Facultad de IA de la U. de Caldas, FUTURA o Mantix.</p></div>
+            <h3>De los ${P.productos} compromisos para 2022-2025, solo ${P.cumplidos} se cumplió</h3>
+            <p class="muted">La línea base calcula una eficacia ponderada de ${n1(P.eficacia)} %: ${P.cumplidos} producto cumplido (la Fase I del Parque Tecnológico), ${P.parciales} con avance parcial (${n1(P.parcialPct)} %) y ${P.sin} sin avance (${n1(P.sinPct)} %). Los empresarios lo llamaron el «efecto plantilla»: metas genéricas que no nombran los activos propios de Caldas, como Cenicafé, BIOS, la Facultad de IA de la U. de Caldas, FUTURA o Mantix.</p></div>
           <div class="cf-ring" role="img" aria-label="Eficacia global ${n1(P.eficacia)} %" style="--p:${P.eficacia}"><b>${n1(P.eficacia)} %</b><span>eficacia</span></div>
         </div>
         ${fuente(D, "p01", "Auditoría del Anexo 1 del Plan de Acción (CINDE, 2022)")}
@@ -247,7 +247,7 @@ window.CC_CIFRAS_VIEW = (function () {
 
     <section class="band white" aria-labelledby="cf-h9">
       <div class="wrap">
-        ${shead("09", "cf-h9", "Las brechas en los cuatro ejes", "Severidad de 0 a 10, con el efecto del sismo del 10 de agosto de 2026")}
+        ${shead("09", "cf-h9", "Las brechas en los cuatro ejes", "Índice de prioridad promedio de las brechas de cada eje (0 a 10), con el efecto del sismo del 10 de agosto de 2026")}
         ${ejes(D)}
         ${fuente(D, "p02")}
       </div>
@@ -255,7 +255,7 @@ window.CC_CIFRAS_VIEW = (function () {
 
     <section class="band" aria-labelledby="cf-h10">
       <div class="wrap">
-        ${shead("10", "cf-h10", "¿Qué brechas cerrar primero?", "Las 14 brechas según su impacto territorial y su urgencia después del sismo")}
+        ${shead("10", "cf-h10", "¿Qué brechas cerrar primero?", "Las 14 brechas estructurales (B-01 a B-14) según su impacto territorial y su urgencia después del sismo")}
         ${matriz(D)}
         <div class="rule g" style="margin-top:24px"><b>Siguiente paso</b><span>Esta matriz se cruza con lo que priorizan los actores en la consulta y las entrevistas para definir las líneas del nuevo Plan de Acción. <a href="#resultados">Vea dónde coinciden las tres fuentes</a>. ¿Su organización aún no ha participado? <a href="#consulta">Responda la consulta</a>.</span></div>
         ${fuente(D, "p02", "Documento en versión borrador, sujeto a validación en mesa técnica")}

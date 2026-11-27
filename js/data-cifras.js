@@ -1,13 +1,13 @@
 /* =====================================================================
    CALDAS EN CIFRAS DE CTeI · Línea base (P-01) y capacidades y brechas (P-02)
    Fuente: productos del Convenio CDTER – Gobernación de Caldas.
-   P-01 v1.0 consolidada (nov. 2026) · P-02 v0.1 borrador técnico (sep. 2026).
+   Versiones finales del compendio P-01 a P-05 (Informe de Avance N.º 1, corte 25-nov-2026).
    Para actualizar: cambie los valores aquí; la vista se dibuja sola.
    ===================================================================== */
 window.CC_CIFRAS = {
   fuentes: {
-    p01: { cod: "P-01", nombre: "Línea base de la Política Pública de CTeI y mapeo del CODECTI", version: "v1.0 consolidada", fecha: "noviembre de 2026" },
-    p02: { cod: "P-02", nombre: "Diagnóstico de capacidades y brechas territoriales de CTeI", version: "v0.1 borrador técnico", fecha: "septiembre de 2026" }
+    p01: { cod: "P-01", nombre: "Línea base de la Política Pública de CTeI y mapeo del CODECTI", version: "versión final", fecha: "noviembre de 2026" },
+    p02: { cod: "P-02", nombre: "Diagnóstico de capacidades y brechas territoriales de CTeI", version: "versión final", fecha: "noviembre de 2026" }
   },
 
   /* ---------- La paradoja caldense: puesto nacional (1 = mejor) ---------- */
@@ -46,7 +46,7 @@ window.CC_CIFRAS = {
   ],
 
   /* ---------- Plan de Acción vigente (Anexo 1 CINDE): 22 productos de corto plazo ---------- */
-  plan: { productos: 22, vencidos: 100, cumplidos: 0, parcialPct: 40.9, sinPct: 59.1, eficacia: 20.4 },
+  plan: { productos: 22, vencidos: 100, cumplidos: 1, parciales: 13, sin: 8, parcialPct: 59.1, sinPct: 36.4, eficacia: 34.1 },
 
   /* ---------- Calificación de los empresarios TIC (mesa focal, escala 0-10) ---------- */
   notas: [
@@ -61,16 +61,15 @@ window.CC_CIFRAS = {
 
   /* ---------- Metas oficiales (CONPES Departamental CTeI 2026-2033) ---------- */
   metas: [
-    { k: "Posición de Caldas en el IDIC", base: "7.º (2021)", m27: "7.º o mejor", m30: "6.º o mejor", m33: "5.º o mejor" },
-    { k: "Posición de Caldas en el IDC", base: "7.º (2022)", m27: "7.º o mejor", m30: "6.º o mejor", m33: "5.º o mejor" },
-    { k: "Posición de Manizales AM en el ICC", base: "5.º (2025)", m27: "5.º o mejor", m30: "4.º o mejor", m33: "3.º o mejor" },
-    { k: "Inversión en I+D (% del país)", base: "0,6 % (2019)", m27: "Por actualizar", m30: "1,0 %", m33: "1,5 %" },
-    { k: "Inversión en ACTI (% del país)", base: "1,3 % (2019)", m27: "Por actualizar", m30: "1,8 %", m33: "2,5 %" },
-    { k: "Subregiones con nodo o programa activo", base: "1 (Centro Sur)", m27: "3", m30: "5", m33: "6 (todas)" },
-    { k: "Empresas ancladas en FUTURA", base: "0 (2026)", m27: "26", m30: "91", m33: "127 o más" },
-    { k: "Mipymes con transferencia tecnológica", base: "Por levantar", m27: "30", m30: "200", m33: "400" },
-    { k: "Startups incubadas o aceleradas", base: "Por levantar", m27: "20", m30: "100", m33: "200" },
-    { k: "Personas formadas en competencias digitales y CTeI", base: "Por levantar", m27: "500", m30: "3.000", m33: "6.000" }
+    { k: "Inversión en I+D (% del PIB departamental)", base: "0,62 % (OCyT)", m27: "0,85 %", m30: "1,0 %", m33: "1,5 %" },
+    { k: "Inversión en ACTI (% del PIB departamental)", base: "1,54 % (OCyT)", m27: "1,8 %", m30: "2,1 %", m33: "2,5 %" },
+    { k: "Posición de Caldas en el IDIC", base: "8.º (2022)", m27: "7.º o mejor", m30: "6.º o mejor", m33: "5.º o mejor" },
+    { k: "Puntaje de Caldas en el IDC", base: "6,02 · 8.º (2026)", m27: "6,25 o más", m30: "6,55 o más", m33: "6,85 o más (top 4)" },
+    { k: "Pilar de innovación del IDC", base: "3,64 · 6.º (2026)", m27: "4,30 o más", m30: "5,00 o más", m33: "5,80 o más (top 2)" },
+    { k: "Pilar de sostenibilidad ambiental del IDC", base: "4,52 · 23.º (2026)", m27: "5,20 o más", m30: "6,00 o más", m33: "6,80 o más (top 5)" },
+    { k: "Empresas e instituciones ancladas en el Parque Tecnológico", base: "0 (2026)", m27: "26", m30: "91", m33: "127 o más" },
+    { k: "Recursos para I+D+i apalancados a través del Parque Tecnológico", base: "$0 (2026)", m27: "$5.000 M", m30: "$60.000 M", m33: "$100.000 M" },
+    { k: "Autosuficiencia del Parque Tecnológico", base: "0 % (2026)", m27: "40 %", m30: "85 %", m33: "100 %" }
   ],
 
   /* ---------- CODECTI: 19 miembros (Art. 10, Ordenanza 952) ---------- */
@@ -124,27 +123,27 @@ window.CC_CIFRAS = {
   ],
 
   ejes: [
-    { k: "Resiliencia territorial (post-sismo)", v: 9.4, nivel: "Crítica", c: "var(--eje-resiliencia)", d: "Daño severo en patrimonio de bahareque y equipamientos públicos; alerta temprana y monitoreo estructural discontinuos." },
-    { k: "Cohesión social y territorial", v: 8.5, nivel: "Alta", c: "var(--eje-cohesion)", d: "Brecha digital rural agravada por cortes de fibra tras el sismo; salud mental comunitaria desatendida; educación media STEM débil en la periferia." },
-    { k: "Capacidad productiva", v: 8.0, nivel: "Media-alta", c: "var(--eje-productivo)", d: "Baja absorción de tecnologías 4.0; las empresas TIC no se conectan con los sectores tradicionales; no hay capital de riesgo." },
-    { k: "Sostenibilidad ambiental", v: 7.0, nivel: "Media-alta", c: "var(--eje-ambiental)", d: "Deslizamientos en cuencas abastecedoras; biomasa del café subutilizada; poca bioeconomía circular estructurada." }
+    { k: "Resiliencia territorial (post-sismo)", v: 9.1, nivel: "Crítica", c: "var(--eje-resiliencia)", d: "Laboratorios cerrados o afectados por el sismo, red de monitoreo SISEC por completar, bahareque patrimonial vulnerable y baja redundancia digital y energética." },
+    { k: "Capacidad productiva", v: 8.6, nivel: "Alta", c: "var(--eje-productivo)", d: "Falla de capital semilla, «valle de la muerte» entre el laboratorio y el mercado, egresados técnicos que no se vinculan y poca internacionalización." },
+    { k: "Sostenibilidad ambiental", v: 8.6, nivel: "Alta", c: "var(--eje-ambiental)", d: "Pilar ambiental del IDC en el puesto 23, negocios verdes en el 22 y sobrecosto de energía en trapiches y granjas." },
+    { k: "Cohesión social y territorial", v: 8.5, nivel: "Alta", c: "var(--eje-cohesion)", d: "El 95,8 % de los grupos está en Centro-Sur, brecha de género en STEM, colegios rurales sin red y falta de protocolos interculturales." }
   ],
 
   /* Matriz de priorización: impacto territorial (i) y urgencia post-sismo (u), escala 0-10 */
   brechas: [
-    { l: "L-13", n: "Condiciones del entorno",       b: "Falta un operador técnico autónomo del sistema de CTeI reconocido por MinCiencias.", ini: "FUTURA PCTI", i: 9.8, u: 9.5, p: 1 },
-    { l: "L-6",  n: "Gestión del riesgo",             b: "No existe una plataforma interoperable de alerta temprana y monitoreo sísmico en tiempo real.", ini: "SISEC 2.0", i: 9.5, u: 9.8, p: 1 },
-    { l: "L-8",  n: "Manufactura y construcción",     b: "Edificaciones patrimoniales vulnerables y baja tecnificación sismorresistente.", ini: "Patrimonio Resiliente", i: 9.0, u: 9.2, p: 1 },
-    { l: "L-11", n: "Brechas digitales",              b: "Zonas rurales aisladas y redes afectadas tras el sismo.", ini: "Conectividad Crítica", i: 8.4, u: 8.5, p: 1 },
-    { l: "L-9",  n: "Transferencia tecnológica",      b: "Poca articulación entre grupos universitarios y pymes; no hay oficina de transferencia compartida.", ini: "OTT FUTURA", i: 8.8, u: 7.8, p: 2 },
-    { l: "L-2",  n: "Bioeconomía",                    b: "Patentes bio sin transferir y sin plantas piloto certificadas.", ini: "Bio-Caldas", i: 8.5, u: 6.5, p: 2 },
-    { l: "L-4",  n: "Especialización subregional",    b: "El 95,8 % de los grupos está en Centro Sur; los centros de La Dorada y Anserma no operan.", ini: "Nodos Subregionales", i: 8.2, u: 7.5, p: 2 },
-    { l: "L-12", n: "Salud basada en CTeI",           b: "Sin telemedicina integrada ni seguimiento psicosocial después de la emergencia.", ini: "Telemedicina DTSC", i: 8.0, u: 7.0, p: 2 },
-    { l: "L-1",  n: "Sistemas ecoeficientes",         b: "Poca economía circular y biomasa desperdiciada en las cadenas agropecuarias.", ini: "Agrocircular", i: 7.8, u: 6.2, p: 2 },
-    { l: "L-14", n: "Educación STEM",                 b: "La media técnica de los colegios oficiales afectados está desconectada del entorno productivo.", ini: "Colegios STEM", i: 7.5, u: 6.0, p: 2 },
-    { l: "L-10", n: "Economía circular y energía",    b: "Dependencia energética y poco uso de fuentes no convencionales en pymes.", ini: "Transición Pyme", i: 7.0, u: 5.8, p: 3 },
-    { l: "L-5",  n: "Servicios ecosistémicos",        b: "Cuencas degradadas y sin valoración económica de servicios ambientales.", ini: "Monitoreo Cuencas", i: 6.8, u: 5.5, p: 3 },
-    { l: "L-7",  n: "Ordenamiento de tierras",        b: "Analítica geoespacial y catastro multipropósito subutilizados en el agro.", ini: "Agrología Digital", i: 5.8, u: 4.8, p: 3 },
-    { l: "L-3",  n: "Economía creativa",              b: "No hay métricas económicas consolidadas de las industrias creativas.", ini: "Cuenta Creativa", i: 5.2, u: 4.0, p: 3 }
+    { l: "B-04", n: "Vulnerabilidad sísmica de la infraestructura científica", b: "Laboratorios cerrados o afectados por el sismo, red SISEC por completar y bahareque patrimonial vulnerable.", ini: "Resiliencia", i: 9.6, u: 9.8, s: 95.2, p: 1 },
+    { l: "B-05", n: "Concentración de la ciencia en Centro-Sur", b: "El 95,8 % de los grupos de investigación está en Centro-Sur y solo el 4,2 % en las otras cinco subregiones.", ini: "Cohesión social", i: 9.5, u: 9.4, s: 93.4, p: 1 },
+    { l: "B-02", n: "Falta de capital semilla", b: "El acceso a capital de riesgo se califica con 1,5 sobre 10 y el 31,2 % de las empresas de Mantix reportó ventas en cero.", ini: "Capacidad productiva", i: 9.4, u: 8.8, s: 90.4, p: 1 },
+    { l: "B-01", n: "Gobernanza del CODECTI", b: "Hace falta una secretaría técnica operativa permanente y comités subregionales que funcionen.", ini: "Gobernanza", i: 9.0, u: 9.2, s: 89.5, p: 1 },
+    { l: "B-03", n: "El «valle de la muerte» tecnológico", b: "30 patentes universitarias sin licenciar y 5 o menos empresas con doctores vinculados.", ini: "Capacidad productiva", i: 9.2, u: 8.6, s: 88.9, p: 1 },
+    { l: "B-13", n: "Plan de Acción sin indicadores del DNP", b: "El plan anterior no estaba amarrado al catálogo de productos del DNP ni a la regla de oro del artículo 12.", ini: "Gobernanza", i: 8.8, u: 9.0, s: 88.2, p: 1 },
+    { l: "B-08", n: "Desacople entre formación técnica y empleo", b: "Caldas cayó 20 puestos en vinculación laboral de egresados del SENA (puesto 28).", ini: "Capacidad productiva", i: 8.9, u: 8.5, s: 86.6, p: 1 },
+    { l: "B-06", n: "Rezago ambiental", b: "Puesto 23 en sostenibilidad ambiental y 22 en negocios verdes en el IDC 2026.", ini: "Sostenibilidad ambiental", i: 8.8, u: 8.4, s: 86.1, p: 1 },
+    { l: "B-12", n: "Redundancia digital y observatorio de CTeI", b: "La redundancia de comunicaciones se califica con 2,5 sobre 10 y no hay observatorio de CTeI.", ini: "Resiliencia", i: 8.6, u: 8.7, s: 85.9, p: 1 },
+    { l: "B-14", n: "Sobrecosto de energía", b: "Puesto 24 en costo de la energía y poca reconversión térmica en trapiches y granjas porcícolas.", ini: "Sostenibilidad ambiental", i: 8.4, u: 8.6, s: 84.9, p: 2 },
+    { l: "B-07", n: "Brecha de género en STEM", b: "Las mujeres lideran el 30 % de los grupos de investigación y el 14,1 % de las empresas de Mantix.", ini: "Cohesión social", i: 8.4, u: 8.2, s: 83.1, p: 2 },
+    { l: "B-09", n: "Brecha digital escolar rural", b: "Cerca del 40 % de las sedes rurales sin red y desconexión entre Ondas y las universidades.", ini: "Cohesión social", i: 8.5, u: 8.0, s: 82.8, p: 2 },
+    { l: "B-10", n: "Enfoque diferencial", b: "Faltan protocolos interculturales con comunidades emberá y afro, rehabilitación basada en comunidad y economía plateada.", ini: "Cohesión social", i: 8.2, u: 8.3, s: 82.3, p: 2 },
+    { l: "B-11", n: "Baja internacionalización científica", b: "Solo el 4,2 % de los proyectos de CTeI tiene cofinanciación internacional.", ini: "Capacidad productiva", i: 7.8, u: 7.4, s: 77.1, p: 2 }
   ]
 };

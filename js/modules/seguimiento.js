@@ -24,9 +24,20 @@ window.CC_SEG_VIEW = (function () {
   const fdate = d => new Date(d + "T12:00:00").toLocaleDateString("es-CO", { day: "numeric", month: "long", year: "numeric" });
   const fnum = v => v == null ? "–" : Number(v).toLocaleString("es-CO", { maximumFractionDigits: 1 });
 
+  // Las 14 líneas más el grupo de macro-indicadores departamentales (P-04, tabla 5.1): 37 indicadores
+  let G = null;
+  function grupos() {
+    if (G) return G;
+    const P = window.CC_PLAN;
+    const macro = { c: "MAC", m: "", n: "Macro-indicadores departamentales (CONPES 2026-2033)", r: "Secretaría Técnica del CODECTI", rep: "Anual",
+      ind: P.macro.map(m => ["M", m[0], m[1], m[2], m[3], m[4], "cert"]) };
+    G = P.lineas.concat(P.macro.length ? [macro] : []);
+    return G;
+  }
+
   function indicadores() {
-    const P = window.CC_PLAN, S = window.CC_SEG;
-    return P.lineas.flatMap(l => l.ind.map((i, n) => {
+    const S = window.CC_SEG;
+    return grupos().flatMap(l => l.ind.map((i, n) => {
       const key = l.c + "|" + n, cert = S.certificadas[key];
       const base = cert ? cert.valor : num(i[2]);
       const by = cert ? new Date(cert.fecha).getFullYear() : (yearOf(i[2]) || 2026);
@@ -111,13 +122,13 @@ window.CC_SEG_VIEW = (function () {
           <label class="pl-sel">Estado <select id="sgEst"><option value="">Todos</option>${ordenEst.map(k => `<option value="${k}">${ST[k].t}</option>`).join("")}</select></label>
         </div>
         <p class="sg-key"><span><i class="b"></i>Línea base</span><span><i class="m"></i>Metas 2027 · 2030 · 2033</span><span><i class="v"></i>Último valor</span></p>
-        <div class="sg-ls">${P.lineas.map(l => {
+        <div class="sg-ls">${grupos().map(l => {
           const xs = X.filter(x => x.l === l);
-          return `<article class="sg-l" data-m="${l.m}" style="--c:${P.misiones[l.m].c}">
+          return `<article class="sg-l" data-m="${l.m}" style="--c:${l.m ? P.misiones[l.m].c : "#12294a"}">
             <header><b>${esc(l.c)}</b><h3>${esc(l.n)}</h3><span>${esc(l.r)} · reporte ${esc(l.rep.toLowerCase())}</span></header>
             ${xs.map(x => `<div class="sg-i" data-e="${x.estado}">
               <span class="sg-dot" style="background:${ST[x.estado].c}" title="${ST[x.estado].t}"></span>
-              <div class="sg-n"><b>${esc(x.i[1])}</b><small><span class="pl-niv ${x.i[0]}">${x.i[0] === "P" ? "Producto" : "Resultado"}</span> <span style="color:${LB[x.lb][1]}">${LB[x.lb][0]}</span>${x.ult ? ` · Último reporte: ${fdate(x.ult.fecha)}` : ""}</small></div>
+              <div class="sg-n"><b>${esc(x.i[1])}</b><small><span class="pl-niv ${x.i[0]}">${x.i[0] === "P" ? "Producto" : x.i[0] === "M" ? "Impacto" : "Resultado"}</span> <span style="color:${LB[x.lb][1]}">${LB[x.lb][0]}</span>${x.ult ? ` · Último reporte: ${fdate(x.ult.fecha)}` : ""}</small></div>
               ${track(x)}
               <div class="sg-v"><span>Base<b>${esc(x.i[2])}</b></span><span>Último<b>${x.ult ? fnum(x.ult.valor) : "–"}</b></span><span>Meta 2027<b>${esc(x.i[3])}</b></span><span>Estado<b style="color:${ST[x.estado].c}">${ST[x.estado].t}${x.pct != null ? ` · ${Math.round(x.pct)} %` : ""}</b></span></div>
             </div>`).join("")}
