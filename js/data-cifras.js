@@ -130,20 +130,21 @@ window.CC_CIFRAS = {
   ],
 
   /* Matriz de priorización: impacto territorial (i) y urgencia post-sismo (u), escala 0-10 */
+  /* lin: líneas del P-04 con las que se relaciona cada brecha (correspondencia temática para el cruce de fuentes) */
   brechas: [
-    { l: "B-04", n: "Vulnerabilidad sísmica de la infraestructura científica", b: "Laboratorios cerrados o afectados por el sismo, red SISEC por completar y bahareque patrimonial vulnerable.", ini: "Resiliencia", i: 9.6, u: 9.8, s: 95.2, p: 1 },
-    { l: "B-05", n: "Concentración de la ciencia en Centro-Sur", b: "El 95,8 % de los grupos de investigación está en Centro-Sur y solo el 4,2 % en las otras cinco subregiones.", ini: "Cohesión social", i: 9.5, u: 9.4, s: 93.4, p: 1 },
-    { l: "B-02", n: "Falta de capital semilla", b: "El acceso a capital de riesgo se califica con 1,5 sobre 10 y el 31,2 % de las empresas de Mantix reportó ventas en cero.", ini: "Capacidad productiva", i: 9.4, u: 8.8, s: 90.4, p: 1 },
-    { l: "B-01", n: "Gobernanza del CODECTI", b: "Hace falta una secretaría técnica operativa permanente y comités subregionales que funcionen.", ini: "Gobernanza", i: 9.0, u: 9.2, s: 89.5, p: 1 },
-    { l: "B-03", n: "El «valle de la muerte» tecnológico", b: "30 patentes universitarias sin licenciar y 5 o menos empresas con doctores vinculados.", ini: "Capacidad productiva", i: 9.2, u: 8.6, s: 88.9, p: 1 },
-    { l: "B-13", n: "Plan de Acción sin indicadores del DNP", b: "El plan anterior no estaba amarrado al catálogo de productos del DNP ni a la regla de oro del artículo 12.", ini: "Gobernanza", i: 8.8, u: 9.0, s: 88.2, p: 1 },
-    { l: "B-08", n: "Desacople entre formación técnica y empleo", b: "Caldas cayó 20 puestos en vinculación laboral de egresados del SENA (puesto 28).", ini: "Capacidad productiva", i: 8.9, u: 8.5, s: 86.6, p: 1 },
-    { l: "B-06", n: "Rezago ambiental", b: "Puesto 23 en sostenibilidad ambiental y 22 en negocios verdes en el IDC 2026.", ini: "Sostenibilidad ambiental", i: 8.8, u: 8.4, s: 86.1, p: 1 },
-    { l: "B-12", n: "Redundancia digital y observatorio de CTeI", b: "La redundancia de comunicaciones se califica con 2,5 sobre 10 y no hay observatorio de CTeI.", ini: "Resiliencia", i: 8.6, u: 8.7, s: 85.9, p: 1 },
-    { l: "B-14", n: "Sobrecosto de energía", b: "Puesto 24 en costo de la energía y poca reconversión térmica en trapiches y granjas porcícolas.", ini: "Sostenibilidad ambiental", i: 8.4, u: 8.6, s: 84.9, p: 2 },
-    { l: "B-07", n: "Brecha de género en STEM", b: "Las mujeres lideran el 30 % de los grupos de investigación y el 14,1 % de las empresas de Mantix.", ini: "Cohesión social", i: 8.4, u: 8.2, s: 83.1, p: 2 },
-    { l: "B-09", n: "Brecha digital escolar rural", b: "Cerca del 40 % de las sedes rurales sin red y desconexión entre Ondas y las universidades.", ini: "Cohesión social", i: 8.5, u: 8.0, s: 82.8, p: 2 },
-    { l: "B-10", n: "Enfoque diferencial", b: "Faltan protocolos interculturales con comunidades emberá y afro, rehabilitación basada en comunidad y economía plateada.", ini: "Cohesión social", i: 8.2, u: 8.3, s: 82.3, p: 2 },
-    { l: "B-11", n: "Baja internacionalización científica", b: "Solo el 4,2 % de los proyectos de CTeI tiene cofinanciación internacional.", ini: "Capacidad productiva", i: 7.8, u: 7.4, s: 77.1, p: 2 }
+    { l: "B-04", lin: ["L-6", "L-9"], n: "Vulnerabilidad sísmica de la infraestructura científica", b: "Laboratorios cerrados o afectados por el sismo, red SISEC por completar y bahareque patrimonial vulnerable.", ini: "Resiliencia", i: 9.6, u: 9.8, s: 95.2, p: 1 },
+    { l: "B-05", lin: ["L-4"], n: "Concentración de la ciencia en Centro-Sur", b: "El 95,8 % de los grupos de investigación está en Centro-Sur y solo el 4,2 % en las otras cinco subregiones.", ini: "Cohesión social", i: 9.5, u: 9.4, s: 93.4, p: 1 },
+    { l: "B-02", lin: ["L-13", "L-8"], n: "Falta de capital semilla", b: "El acceso a capital de riesgo se califica con 1,5 sobre 10 y el 31,2 % de las empresas de Mantix reportó ventas en cero.", ini: "Capacidad productiva", i: 9.4, u: 8.8, s: 90.4, p: 1 },
+    { l: "B-01", lin: ["L-3"], n: "Gobernanza del CODECTI", b: "Hace falta una secretaría técnica operativa permanente y comités subregionales que funcionen.", ini: "Gobernanza", i: 9.0, u: 9.2, s: 89.5, p: 1 },
+    { l: "B-03", lin: ["L-9", "L-13", "L-2"], n: "El «valle de la muerte» tecnológico", b: "30 patentes universitarias sin licenciar y 5 o menos empresas con doctores vinculados.", ini: "Capacidad productiva", i: 9.2, u: 8.6, s: 88.9, p: 1 },
+    { l: "B-13", lin: ["L-3"], n: "Plan de Acción sin indicadores del DNP", b: "El plan anterior no estaba amarrado al catálogo de productos del DNP ni a la regla de oro del artículo 12.", ini: "Gobernanza", i: 8.8, u: 9.0, s: 88.2, p: 1 },
+    { l: "B-08", lin: ["L-14", "L-8"], n: "Desacople entre formación técnica y empleo", b: "Caldas cayó 20 puestos en vinculación laboral de egresados del SENA (puesto 28).", ini: "Capacidad productiva", i: 8.9, u: 8.5, s: 86.6, p: 1 },
+    { l: "B-06", lin: ["L-5", "L-10"], n: "Rezago ambiental", b: "Puesto 23 en sostenibilidad ambiental y 22 en negocios verdes en el IDC 2026.", ini: "Sostenibilidad ambiental", i: 8.8, u: 8.4, s: 86.1, p: 1 },
+    { l: "B-12", lin: ["L-11", "L-3"], n: "Redundancia digital y observatorio de CTeI", b: "La redundancia de comunicaciones se califica con 2,5 sobre 10 y no hay observatorio de CTeI.", ini: "Resiliencia", i: 8.6, u: 8.7, s: 85.9, p: 1 },
+    { l: "B-14", lin: ["L-10"], n: "Sobrecosto de energía", b: "Puesto 24 en costo de la energía y poca reconversión térmica en trapiches y granjas porcícolas.", ini: "Sostenibilidad ambiental", i: 8.4, u: 8.6, s: 84.9, p: 2 },
+    { l: "B-07", lin: ["L-14"], n: "Brecha de género en STEM", b: "Las mujeres lideran el 30 % de los grupos de investigación y el 14,1 % de las empresas de Mantix.", ini: "Cohesión social", i: 8.4, u: 8.2, s: 83.1, p: 2 },
+    { l: "B-09", lin: ["L-11", "L-14"], n: "Brecha digital escolar rural", b: "Cerca del 40 % de las sedes rurales sin red y desconexión entre Ondas y las universidades.", ini: "Cohesión social", i: 8.5, u: 8.0, s: 82.8, p: 2 },
+    { l: "B-10", lin: ["L-12", "L-11"], n: "Enfoque diferencial", b: "Faltan protocolos interculturales con comunidades emberá y afro, rehabilitación basada en comunidad y economía plateada.", ini: "Cohesión social", i: 8.2, u: 8.3, s: 82.3, p: 2 },
+    { l: "B-11", lin: ["L-4"], n: "Baja internacionalización científica", b: "Solo el 4,2 % de los proyectos de CTeI tiene cofinanciación internacional.", ini: "Capacidad productiva", i: 7.8, u: 7.4, s: 77.1, p: 2 }
   ]
 };

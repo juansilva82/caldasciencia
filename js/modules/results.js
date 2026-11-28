@@ -219,14 +219,17 @@ window.CC_RESULTS = (function() {
   const iniciales = n => n.split(/\s+/).filter(w => /^[A-ZÁÉÍÓÚÑ]/.test(w)).slice(0, 2).map(w => w[0]).join("");
 
   function actoresHTML() {
-    const H = D.helices || [], A = D.actores || [], XA = D.entrevistasAdicionales || [], X = XA.filter(x => !x.pendiente), XP = XA.filter(x => x.pendiente), T = D.temasActores || {};
+    const H = D.helices || [], A = D.actores || [], T = D.temasActores || {}, E = D.entrevistas || {};
     if (!A.length) return "";
     const hx = k => H.find(h => h.k === k) || { nombre: "Sin clasificar", color: "#8a96a8", soft: "#eef1f5", icono: "•" };
-    const nH = k => A.filter(a => a.h === k).length + X.filter(a => a.h === k).length;
-    const total = A.length + X.length;
-    const temas = Object.keys(T).map(k => [k, A.filter(a => (a.t || []).includes(k)).length]).sort((a, b) => b[1] - a[1]);
+    const nH = k => A.filter(a => a.h === k).length;
+    const ses = E.sesiones || new Set(A.map(a => a.ses)).size;
+    const temas = Object.keys(T).map(k => [k, A.filter(a => (a.t || []).includes(k)).length]).filter(t => t[1]).sort((a, b) => b[1] - a[1]);
     const maxT = Math.max(1, ...temas.map(t => t[1]));
-    const acad = nH("academia");
+    const PROD = { "P-01": "Diagnóstico", "P-02": "Brechas", "P-03": "Financiación", "P-04": "Líneas y metas", "P-05": "Iniciativas", "P-06": "Sistematización de entrevistas", "P-07": "Gobernanza", "P-08": "Seguimiento" };
+    const prods = Object.keys(PROD).map(k => [k, A.filter(a => (a.productos || []).includes(k)).length]).filter(p => p[1]);
+    const maxP = Math.max(1, ...prods.map(p => p[1]));
+    const conH = H.filter(h => nH(h.k));
 
     const card = a => {
       const h = hx(a.h);
@@ -240,13 +243,17 @@ window.CC_RESULTS = (function() {
               <p class="ac-ent">${esc(a.entidad)}</p>
             </div>
           </header>
-          <span class="ac-tag">${h.icono} ${esc(h.nombre)}</span>
+          <div class="ac-tags"><span class="ac-tag">${h.icono} ${esc(h.nombre)}</span><span class="ac-ses">Sesión ${esc(a.ses.replace("S-", ""))}</span></div>
           <p class="ac-sin">${esc(a.sintesis)}</p>
-          <div>
-            <span class="hx-lab">Qué aporta al Plan</span>
-            <ul class="ac-ap">${a.aporta.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
-          </div>
-          <p class="ac-hito"><b>Hito.</b> ${esc(a.hito)}</p>
+          ${a.ideas && a.ideas.length ? `<ul class="ac-ideas">${a.ideas.map(([k, v]) => `<li><b>${esc(k)}</b><span>${esc(v)}</span></li>`).join("")}</ul>` : ""}
+          ${a.voz ? `<blockquote class="ac-voz"><p>«${esc(a.voz.q)}»</p></blockquote>` : ""}
+          <details class="ac-det">
+            <summary>Ver ficha: ${a.puntos.length} puntos clave${a.acciones.length ? ` y ${a.acciones.length} acciones` : ""}</summary>
+            <ol class="ac-pts">${a.puntos.map(p => `<li><b>${esc(p.t)}</b><span>${esc(p.d)}</span>${p.a ? `<em><i>Propuesta</i> ${esc(p.a)}</em>` : ""}</li>`).join("")}</ol>
+            ${a.acciones.length ? `<span class="hx-lab">Acciones derivadas para el Plan</span>
+            <ul class="ac-ap">${a.acciones.map(x => `<li><b>${esc(x.t)}.</b> ${esc(x.d)}</li>`).join("")}</ul>` : ""}
+            <p class="ac-prods"><span class="hx-lab">Alimenta</span> ${(a.productos || []).map(p => `<span class="hx-chip" title="${esc(PROD[p] || "")}">${esc(p)}</span>`).join("")}</p>
+          </details>
           <div class="hx-chips">${(a.t || []).map(k => `<span class="hx-chip soft">${esc(T[k] || k)}</span>`).join("")}</div>
         </article>`;
     };
@@ -255,36 +262,40 @@ window.CC_RESULTS = (function() {
       <section class="ac-wrap" id="actores" aria-labelledby="h-ac">
         <div class="hx-head">
           <span class="eyebrow">Voces del ecosistema</span>
-          <h2 id="h-ac">${total} entrevistas con actores del ecosistema</h2>
-          <p>Perfiles de los actores clave consultados en entrevistas semiestructuradas: quiénes son, desde dónde hablan y qué aportan a la reformulación del Plan de Acción.</p>
+          <h2 id="h-ac">${A.length} actores en ${ses} entrevistas</h2>
+          <p>Fichas de las entrevistas semiestructuradas con actores del SNCTeI de Caldas: quiénes son, qué propusieron y qué acciones derivan para el Plan de Acción 2026–2033.</p>
         </div>
         <div class="ac-sum">
-          ${H.map(h => `<div style="--hx:${h.color}"><b>${nH(h.k)}</b><span>${h.icono} ${esc(h.nombre)}</span></div>`).join("")}
-          <p class="ac-alerta"><b>Lectura:</b> ${acad} de ${total} entrevistas son de la academia y solo ${nH("estado")} del Estado y ${nH("sociedad")} de la sociedad civil. Para equilibrar la quíntuple hélice faltan voces de alcaldías, secretarías departamentales, gremios agropecuarios y organizaciones comunitarias, y de la hélice ambiental: la autoridad ambiental y las organizaciones de conservación.</p>
+          ${conH.map(h => `<div style="--hx:${h.color}"><b>${nH(h.k)}</b><span>${h.icono} ${esc(h.nombre)}</span></div>`).join("")}
+          ${E.ies ? `<div style="--hx:var(--teal)"><b>${E.ies}</b><span>instituciones de educación superior</span></div>` : ""}
+          <p class="ac-alerta"><b>Cómo se usan:</b> cada propuesta quedó asociada a los productos del convenio (P-01 a P-08) y se cruza abajo con las brechas y la consulta abierta. Las mesas del Plan y la consulta siguen sumando voces de alcaldías, gremios, sociedad civil y la hélice ambiental.</p>
         </div>
         <div class="ac-filtros" role="group" aria-label="Filtrar por hélice">
           <button type="button" class="ac-f on" data-f="">Todas · ${A.length}</button>
-          ${H.map(h => { const n = A.filter(a => a.h === h.k).length; return n ? `<button type="button" class="ac-f" data-f="${h.k}" style="--hx:${h.color}">${h.icono} ${esc(h.nombre)} · ${n}</button>` : ""; }).join("")}
+          ${conH.map(h => `<button type="button" class="ac-f" data-f="${h.k}" style="--hx:${h.color}">${h.icono} ${esc(h.nombre)} · ${nH(h.k)}</button>`).join("")}
         </div>
         <div class="ac-grid">${A.map(card).join("")}</div>
         <div class="grid2" style="gap:22px">
           <div class="chart">
             <span class="eyebrow">Agenda de las entrevistas</span>
             <h3>Temas que atraviesan las conversaciones</h3>
-            <p class="sub">Número de perfiles en los que aparece cada tema</p>
+            <p class="sub">Número de actores que trataron cada tema</p>
             <div class="hb">${temas.map(([k, v]) => `
               <div class="r wide"><span title="${esc(T[k])}">${esc(T[k])}</span>
-                <div class="bar"><i style="width:calc(${v / maxT} * (100% - 70px));min-width:${v ? 4 : 0}px;background:var(--teal)"></i><span><strong>${v}</strong> de ${A.length}</span></div>
+                <div class="bar"><i style="width:calc(${v / maxT} * (100% - 70px));min-width:4px;background:var(--teal)"></i><span><strong>${v}</strong> de ${A.length}</span></div>
               </div>`).join("")}</div>
           </div>
           <div class="chart">
-            <span class="eyebrow">Otras entrevistas registradas</span>
-            <h3>Con transcripción sistematizada en P-06</h3>
-            <ul class="ac-otras">${X.map(x => { const h = hx(x.h); return `<li style="--hx:${h.color}"><i></i><span><b>${esc(x.nombre)}</b>${x.entidad ? `<small>${esc(x.entidad)}</small>` : ""}</span></li>`; }).join("")}</ul>
-            ${XP.length ? `<p class="muted" style="font-size:13px;margin-top:10px">Programadas sin registro: ${XP.map(x => esc(x.nombre)).join(" y ")}.</p>` : ""}
+            <span class="eyebrow">De la entrevista al Plan</span>
+            <h3>Productos del convenio que alimenta cada ficha</h3>
+            <p class="sub">Número de actores cuyas propuestas llegan a cada producto</p>
+            <div class="hb">${prods.map(([k, v]) => `
+              <div class="r wide"><span title="${esc(PROD[k])}"><b>${k}</b> ${esc(PROD[k])}</span>
+                <div class="bar"><i style="width:calc(${v / maxP} * (100% - 70px));min-width:4px;background:var(--navy)"></i><span><strong>${v}</strong> de ${A.length}</span></div>
+              </div>`).join("")}</div>
           </div>
         </div>
-        <p class="hx-src">Fuente: dossier de perfiles de actores clave y registro de entrevistas del convenio CDTER–Gobernación de Caldas (noviembre de 2026). Los perfiles describen la trayectoria y el rol de cada persona. Lo dicho en las 11 entrevistas transcritas está sistematizado en el producto P-06, con nombres y citas publicados con autorización; véalo en <a href="#plan">El Plan</a>.</p>
+        <p class="hx-src">Fuente: Anexo de evidencias · Fichas de entrevistas a actores de CTeI, convenio CDTER–Gobernación de Caldas (noviembre de 2026). Citas verificadas en audio; nombres, cargos y citas publicados con autorización de cada participante (Ley 1581 de 2012). <a href="docs/Anexo_Evidencias_Entrevistas_Actores_CTeI_CDTER.pdf" target="_blank" rel="noopener">Descargue el anexo (PDF)</a>.</p>
       </section>`;
   }
 
@@ -313,12 +324,12 @@ window.CC_RESULTS = (function() {
     if (!C || !A.length) return "";
     // Líneas por persona: las que asigna P-06 a cada entrevista transcrita; si no hay, la correspondencia por temas del perfil
     const PERS = [...A.map(a => a.l || [...new Set((a.t || []).map(t => TEMA_LINEA[t]).filter(Boolean))]),
-      ...(D.entrevistasAdicionales || []).filter(x => !x.pendiente && x.l).map(x => x.l)];
+      ...(D.entrevistasAdicionales || []).filter(x => !x.pendiente && x.l).map(x => x.l)].filter(l => l.length);
     const N = R.length, nA = PERS.length;
     const EST = { avanzo: ["Avanzó", "#2f8a4c"], parcial: ["Parcial", "#b07a12"], sin: ["Sin avance", "#b8432f"] };
     const PR = { 1: ["I", "#b8432f"], 2: ["II", "#c8892e"], 3: ["III", "#7d8a9c"] };
     const rows = D.lineas.map(l => {
-      const lbl = l.lbl, br = C.brechas.find(b => b.l === lbl) || {}, est = (C.lineas.find(x => x.c === lbl) || {}).e;
+      const lbl = l.lbl, br = C.brechas.filter(b => (b.lin || []).includes(lbl)).sort((x, y) => x.p - y.p)[0] || {}, est = (C.lineas.find(x => x.c === lbl) || {}).e;
       const ent = PERS.filter(p => p.includes(l.k)).length;
       const con = R.filter(r => (r.priorizadas || []).includes(l.k)).length;
       const f = {

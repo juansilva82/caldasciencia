@@ -349,3 +349,27 @@
 .cx-met ul { margin: 10px 0 0; padding-left: 20px; display: grid; gap: 8px; font-size: 14px; line-height: 1.5; color: var(--ink); }
 @media (max-width: 720px) { .cx-sum { grid-template-columns: 1fr; } }
 .hx-grid > .hx:last-child:nth-child(odd) { grid-column: 1 / -1; }
+/* Fichas del anexo de entrevistas */
+.ac-sum { grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 2.2fr); }
+.ac-tags { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.ac-ses { font: 700 12px/1 var(--body); padding: 6px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+.ac-ideas { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.ac-ideas li { background: var(--hx-soft); border-radius: 8px; padding: 8px 10px; display: grid; gap: 3px; }
+.ac-ideas b { font: 800 11px/1.2 var(--body); letter-spacing: .04em; color: var(--navy); }
+.ac-ideas span { font-size: 12.5px; line-height: 1.35; color: var(--ink); }
+.ac-voz { margin: 0; border-left: 3px solid var(--hx); padding: 2px 0 2px 12px; }
+.ac-voz p { font-size: 14px; line-height: 1.5; font-style: italic; color: var(--ink); }
+.ac-det { border-top: 1px dashed var(--line); padding-top: 10px; }
+.ac-det summary { cursor: pointer; font: 700 13.5px/1.3 var(--body); color: var(--teal); list-style-position: inside; }
+.ac-det[open] summary { margin-bottom: 10px; }
+.ac-det .hx-lab { display: block; margin: 12px 0 6px; }
+.ac-pts { margin: 0; padding-left: 20px; display: grid; gap: 10px; font-size: 13.5px; line-height: 1.45; }
+.ac-pts li::marker { color: var(--hx); font-weight: 800; }
+.ac-pts b { display: block; color: var(--navy); }
+.ac-pts span { display: block; color: var(--ink); }
+.ac-pts em { display: block; font-style: normal; color: var(--muted); margin-top: 3px; }
+.ac-pts em i { font-style: normal; font-weight: 700; color: var(--hx); margin-right: 4px; }
+.ac-det .ac-ap { font-size: 13.5px; }
+.ac-prods { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; margin-top: 12px; }
+.ac-prods .hx-lab { display: inline; margin: 0 4px 0 0; }
+@media (max-width: 680px) { .ac-ideas { grid-template-columns: 1fr; } }
