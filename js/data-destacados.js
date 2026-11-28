@@ -10,6 +10,9 @@ window.CC_DEST = {
     dato:  { t: "Dato que sorprende", tp: "Datos que sorprenden", i: "?" }
   },
   items: [
+    { tipo: "audaz", big: "PAL 244", titulo: "Manizales, Distrito Especial del Conocimiento",
+      texto: "Un acto legislativo radicado en la Cámara daría a Manizales un régimen especial y un fondo de desarrollo distrital para la ciencia y la innovación, con acceso para Villamaría y los municipios vecinos, como hizo Medellín en 2021.",
+      fuente: "Congreso", link: "#contexto", vistas: ["plan"] },
     { tipo: "diag", big: "18.º", titulo: "Caldas produce conocimiento, pero no lo convierte en riqueza",
       texto: "Es 2.º del país en investigadores por habitante y 1.º en institucionalidad de innovación, pero cae al puesto 18 en eficiencia: lo que se investiga no llega a empresas, empleo ni exportaciones.",
       fuente: "P-01", link: "#cifras", vistas: ["cifras"] },

@@ -409,3 +409,20 @@ footer .right {
 .doc-p h3 { font: 700 16px/1.3 var(--head); color: var(--navy); }
 .doc-p p { font-size: 13.5px; line-height: 1.5; color: var(--ink); }
 .doc-p span { font: 600 12px var(--head); color: var(--teal); }
+/* Distrito Especial del Conocimiento */
+.dec { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+.dec-main { display: grid; gap: 14px; padding: 24px; }
+.dec-top { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.dec-num { font: 800 12px/1 var(--body); letter-spacing: .04em; text-transform: uppercase; color: var(--teal); }
+.dec-est { font: 700 12px/1 var(--body); padding: 6px 10px; border-radius: 999px; background: var(--soft-ochre, #fbf1df); color: var(--navy); }
+.dec-main h3 { font: 700 19px/1.35 var(--head); color: var(--navy); }
+.dec-aut { font-size: 14.5px; color: var(--muted); line-height: 1.5; }
+.dec-art { margin: 0; padding-left: 20px; display: grid; gap: 9px; font-size: 14.5px; line-height: 1.5; }
+.dec-art b { color: var(--navy); }
+.dec-side { display: grid; gap: 14px; }
+.dec-h { font: 700 18px/1.3 var(--head); color: var(--navy); margin: 30px 0 14px; }
+.dec-nodos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.dec-nodos .stat b { font-size: 24px; }
+.dec-nodos .stat strong { color: var(--ink); }
+@media (max-width: 960px) { .dec { grid-template-columns: 1fr; } .dec-nodos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .dec-nodos { grid-template-columns: 1fr; } }
