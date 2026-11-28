@@ -426,3 +426,7 @@ footer .right {
 .dec-nodos .stat strong { color: var(--ink); }
 @media (max-width: 960px) { .dec { grid-template-columns: 1fr; } .dec-nodos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .dec-nodos { grid-template-columns: 1fr; } }
+.dec-btns { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+.dec-dl { font: 700 14px/1 var(--body); color: var(--teal); }
+.dec-ver summary { cursor: pointer; font: 700 14px/1.3 var(--body); color: var(--teal); }
+.dec-ver iframe { display: block; width: 100%; height: 720px; max-height: 80vh; margin-top: 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
