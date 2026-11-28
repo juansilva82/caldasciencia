@@ -373,3 +373,6 @@
 .ac-prods { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; margin-top: 12px; }
 .ac-prods .hx-lab { display: inline; margin: 0 4px 0 0; }
 @media (max-width: 680px) { .ac-ideas { grid-template-columns: 1fr; } }
+.ac header { grid-template-columns: 64px minmax(0, 1fr); }
+.ac-av { width: 64px; height: 64px; }
+.ac-foto { object-fit: cover; border: 3px solid var(--hx); padding: 0; background: var(--hx-soft); }

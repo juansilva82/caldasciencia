@@ -236,7 +236,7 @@ window.CC_RESULTS = (function() {
       return `
         <article class="ac" data-h="${a.h}" style="--hx:${h.color};--hx-soft:${h.soft}">
           <header>
-            <span class="ac-av" aria-hidden="true">${esc(iniciales(a.nombre))}</span>
+            ${a.foto ? `<img class="ac-av ac-foto" src="${esc(a.foto)}" alt="Foto de ${esc(a.nombre)}" width="64" height="64" loading="lazy">` : `<span class="ac-av" aria-hidden="true">${esc(iniciales(a.nombre))}</span>`}
             <div>
               <h4>${esc(a.nombre)}</h4>
               <p class="ac-cargo">${esc(a.cargo)}</p>
@@ -295,7 +295,7 @@ window.CC_RESULTS = (function() {
               </div>`).join("")}</div>
           </div>
         </div>
-        <p class="hx-src">Fuente: Anexo de evidencias · Fichas de entrevistas a actores de CTeI, convenio CDTER–Gobernación de Caldas (noviembre de 2026). Citas verificadas en audio; nombres, cargos y citas publicados con autorización de cada participante (Ley 1581 de 2012). <a href="docs/Anexo_Evidencias_Entrevistas_Actores_CTeI_CDTER.pdf" target="_blank" rel="noopener">Descargue el anexo (PDF)</a>.</p>
+        <p class="hx-src">Fuente: Anexo de evidencias · Fichas de entrevistas a actores de CTeI, convenio CDTER–Gobernación de Caldas (noviembre de 2026). Citas verificadas en audio; nombres, cargos, fotografías y citas publicados con autorización de cada participante (Ley 1581 de 2012). <a href="docs/Anexo_Evidencias_Entrevistas_Actores_CTeI_CDTER.pdf" target="_blank" rel="noopener">Descargue el anexo (PDF)</a>.</p>
       </section>`;
   }
 
