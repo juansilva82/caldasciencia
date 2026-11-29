@@ -29,28 +29,33 @@ window.CC_CAPACIDADES = {
       infraestructura: "9.790 m² construidos; datacenter hiperconvergente HPE; Hub de Ciberseguridad con SOC y ciber range; laboratorios IoT; Aula STEAM; coworking de 300 puestos.",
       cifras: [["9.790 m²", "construidos"], ["$42.500 M", "de inversión total"], ["$10.000 M", "en el Hub de Ciberseguridad"], ["300", "puestos de coworking tecnológico"]],
       reconocimiento: "Premio SCA de Arquitectura 2024",
-      contacto: "contacto@parquefutura.com", web: "https://www.parquefutura.com"
+      contacto: "contacto@parquefutura.com", web: "https://www.parquefutura.com",
+      fuentes: [["MinTIC: Centro de Operaciones de Ciberseguridad en Manizales, $10.000 M (jul. 2023)", "https://mintic.gov.co/portal/inicio/Sala-de-prensa/Noticias/276750:Manizales-sera-la-capital-mundial-de-la-ciberseguridad-Mauricio-Lizcano-Ministro-TIC"]]
     },
     {
-      id: "CAL-01", corto: "INNTERFAZ", nodo: "CDT INNTERFAZ – INNVESTIGA", enfoque: "Materiales",
+      id: "CAL-01", corto: "INNTERFAZ", nodo: "CDT INNTERFAZ (UNAL) – CDT INNVESTIGA (UAM)", enfoque: "Materiales",
       tipo: "cdt", territorio: "Área Metropolitana Centro Sur", lin: ["L-9", "L-8"],
       lineas: ["Materiales funcionales", "Manufactura avanzada 4.0", "Sensores e IoT industrial"],
-      diferencial: "Laboratorios remotos de acceso virtual para caracterizar materiales. Conecta la investigación en materiales con la infraestructura IoT de FUTURA para aplicaciones industriales en tiempo real.",
-      servicios: "", acceso: "",
-      infraestructura: "Laboratorios remotos de caracterización de materiales.",
-      cifras: [["$7.260 M", "de inversión del SGR"], ["2", "universidades aliadas: UNAL Manizales y UAM"]],
-      reconocimiento: "", contacto: "@innvestigacdt", web: ""
+      diferencial: "Dos centros de desarrollo tecnológico que trabajan juntos: INNTERFAZ, de la Universidad Nacional sede Manizales, e INNVESTIGA, de la UAM. Abren sus laboratorios y especialistas a las empresas con retos técnicos y conectan la investigación en materiales con la infraestructura IoT de FUTURA.",
+      servicios: "Asesoría especializada para retos técnicos de empresas, caracterización de materiales y proyectos de desarrollo conjunto en materiales, alimentos, medio ambiente, metalmecánica, inteligencia artificial y big data, salud, diseño y prototipado, y biotecnología.",
+      acceso: "Solicitud al correo servicioscdt_man@unal.edu.co o al +57 310 487 6582. Convocatoria anual «Hoy soy científico – versión empresas» para postular retos técnicos.",
+      infraestructura: "Microscopía electrónica (STEM) y de fuerza atómica; difracción de rayos X; espectroscopía FTIR y UV-visible; dispersión dinámica de luz (DLS); análisis térmico (TGA y DSC); máquina universal de ensayos; sputtering por magnetrón; potenciostato. Laboratorios remotos para caracterizar materiales.",
+      cifras: [["$7.260 M", "de inversión del SGR"], ["2", "centros aliados: UNAL Manizales y UAM"], ["10+", "equipos de caracterización de materiales"]],
+      reconocimiento: "", contacto: "servicioscdt_man@unal.edu.co · @innvestigacdt", web: "https://innterfazcdt.co",
+      fuentes: [["CDT INNTERFAZ, sitio oficial", "https://innterfazcdt.co/"], ["INNTERFAZ e INNVESTIGA abren sus puertas a las empresas", "https://innterfazcdt.co/problemas-tecnicos-sin-resolver-dos-centros-de-desarrollo-tecnologico-abren-sus-puertas-a-las-empresas/"]]
     },
     {
       id: "CAL-02", corto: "U. de Caldas", nodo: "Universidad de Caldas", enfoque: "IA y salud",
       tipo: "universidad", territorio: "Manizales", lin: ["L-8", "L-12", "L-14"],
       lineas: ["Inteligencia artificial y ciberseguridad (CI2DT2)", "Ciencias de la salud digitales", "Biotecnología"],
-      diferencial: "Primera Facultad de Inteligencia Artificial de Colombia. Custodia el mayor inventario de datos de salud de SUMA, procesables por BIOS en FUTURA, y su Centro de Ciencia Francisco José de Caldas se articula con el Aula STEAM del Parque.",
-      servicios: "", acceso: "",
-      infraestructura: "Centro de Ciencia Francisco José de Caldas.",
-      cifras: [["77", "grupos reconocidos por MinCiencias"], ["182", "investigadores"], ["3,1 M", "registros de salud"], ["30.000", "visitantes al año en el Centro de Ciencia"]],
-      reconocimiento: "Primera Facultad de Inteligencia Artificial del país",
-      contacto: "Vicerrectoría de Investigaciones", web: "https://www.ucaldas.edu.co"
+      diferencial: "Primera Facultad de Inteligencia Artificial e Ingenierías de Colombia, con seis programas que van del técnico profesional al doctorado. Custodia el mayor inventario de datos de salud de SUMA, procesables por BIOS en FUTURA, y su Centro de Ciencia Francisco José de Caldas se articula con el Aula STEAM del Parque.",
+      servicios: "Formación en inteligencia artificial en todos los niveles: técnico profesional en datos para IA, tecnología, ingeniería, especialización en ciencia de datos, maestría y doctorado en IA; investigación aplicada en IA, ciberseguridad, salud digital y biotecnología.",
+      acceso: "Vicerrectoría de Investigaciones y Posgrados de la Universidad de Caldas.",
+      infraestructura: "Facultad de Inteligencia Artificial e Ingenierías, en montaje con una inversión conjunta de MinTIC y la Universidad superior a $54.000 M; Centro de Ciencia Francisco José de Caldas.",
+      cifras: [["77", "grupos reconocidos por MinCiencias"], ["182", "investigadores"], ["6", "programas en IA, del técnico al doctorado"], ["3,1 M", "registros de salud"]],
+      reconocimiento: "Primera Facultad de Inteligencia Artificial e Ingenierías del país",
+      contacto: "Vicerrectoría de Investigaciones y Posgrados", web: "https://www.ucaldas.edu.co",
+      fuentes: [["MinTIC: avanza la Facultad de Inteligencia Artificial de la Universidad de Caldas (nov. 2025)", "https://mintic.gov.co/portal/inicio/Sala-de-prensa/Noticias/418875:Avanza-la-puesta-en-marcha-de-la-facultad-de-Inteligencia-Artificial-de-la-Universidad-de-Caldas"]]
     },
     {
       id: "CAL-03", corto: "UAM", nodo: "Universidad Autónoma de Manizales", enfoque: "Biomédica",
@@ -65,11 +70,14 @@ window.CC_CAPACIDADES = {
       id: "CAL-04", corto: "UCM + INNEO", nodo: "Universidad Católica de Manizales y Centro INNEO", enfoque: "Biotecnología social",
       tipo: "universidad", territorio: "Manizales", lin: ["L-7", "L-6", "L-2", "L-4"],
       lineas: ["Biotecnología agroindustrial", "Teledetección y territorio (GIDTA, A1)", "Innovación social con perspectiva de género"],
-      diferencial: "INNEO es su brazo de innovación con impacto social y tiene una línea propia de emprendedoras tecnológicas. Articula a las comunidades del Paisaje Cultural Cafetero con las capacidades de FUTURA.",
-      servicios: "", acceso: "", infraestructura: "",
-      cifras: [["A1", "categoría del grupo GIDTA"]],
+      diferencial: "INNEO es su brazo de innovación con impacto social y tiene una línea propia de emprendedoras tecnológicas. Su grupo GIDTA (A1) trabaja en sostenibilidad ambiental, gestión del riesgo y alertas tempranas, y tecnologías geoespaciales. Articula a las comunidades del Paisaje Cultural Cafetero con las capacidades de FUTURA.",
+      servicios: "Innovación educativa, social, tecnológica y de procesos; Laboratorio de Innovación Social y Observatorio de Innovación Social; convocatorias abiertas con empresas, sociedad y Estado; investigación en teledetección, riesgo y alertas tempranas.",
+      acceso: "Centro de Innovación INNEO y Unidad de Investigación e Innovación de la UCM.",
+      infraestructura: "Laboratorio de Innovación Social.",
+      cifras: [["A1", "categoría del grupo GIDTA en MinCiencias"], ["4", "líneas de innovación de INNEO"]],
       reconocimiento: "Primera universidad colombiana miembro de AGRIS-FAO",
-      contacto: "Grupo GIDTA", web: "https://www.ucm.edu.co"
+      contacto: "Grupo GIDTA · gyflorez@ucm.edu.co", web: "https://www.ucm.edu.co/en/centro-de-innovacion-inneo/",
+      fuentes: [["UCM: Centro de Innovación INNEO", "https://www.ucm.edu.co/en/centro-de-innovacion-inneo/"], ["UCM: Grupo GIDTA", "https://www.ucm.edu.co/en/grupo_inv/grupo-de-investigacion-en-desarrollos-tecnologicos-y-ambientales-gidta/"]]
     },
     {
       id: "CAL-05", corto: "U. de Manizales", nodo: "Universidad de Manizales", enfoque: "Sostenibilidad",
@@ -78,16 +86,20 @@ window.CC_CAPACIDADES = {
       diferencial: "Aporta el marco habilitador de los proyectos: bioética, protección de datos y economía circular. Sus doctorados virtuales llevan el conocimiento del territorio al resto del país y a la diáspora.",
       servicios: "", acceso: "", infraestructura: "",
       cifras: [["17", "grupos de investigación"], ["92", "investigadores"], ["7", "programas de doctorado propios"]],
-      reconocimiento: "", contacto: "", web: "https://umanizales.edu.co"
+      reconocimiento: "Doctorado en Desarrollo Sostenible en modalidad presencial y virtual", contacto: "", web: "https://umanizales.edu.co",
+      fuentes: [["El Espectador: la UManizales presentó su doctorado virtual en Desarrollo Sostenible", "https://www.elespectador.com/contenido-patrocinado/umanizales-presento-su-nuevo-doctorado-virtual-en-desarrollo-sostenible/"]]
     },
     {
       id: "CAL-06", corto: "BIOS", nodo: "BIOS – Centro de Bioinformática y Biología Computacional", enfoque: "Bioinformática",
       tipo: "centro", territorio: "Manizales", lin: ["L-2", "L-12", "L-3"],
       lineas: ["Bioinformática aplicada (genómica y proteómica)", "IA en ciencias de la vida", "Procesamiento de datos territoriales"],
-      diferencial: "Es el puente científico del ecosistema: procesa los datos de salud de la Universidad de Caldas y los datos genéticos de Cenicafé sobre la infraestructura de FUTURA para modelos de IA en salud y agrobiodiversidad.",
-      servicios: "", acceso: "", infraestructura: "",
-      cifras: [["A y A1", "categorías de sus grupos en MinCiencias"]],
-      reconocimiento: "", contacto: "", web: ""
+      diferencial: "Creado en Manizales en 2013 con apoyo de MinTIC, Colciencias y Microsoft. Es el puente científico del ecosistema: procesa los datos de salud de la Universidad de Caldas y los datos genéticos de Cenicafé sobre la infraestructura de FUTURA para modelos de IA en salud y agrobiodiversidad.",
+      acceso: "",
+      servicios: "Almacenamiento y procesamiento de datos de investigación; desarrollo de software científico; asesoría en el uso e interpretación de datos; formación; apoyo a proyectos de biotecnología y bioprospección con gobierno, academia e industria.",
+      infraestructura: "Capacidad de supercómputo, que también soporta el Centro de Operaciones de Ciberseguridad (SOC) impulsado por MinTIC en Manizales.",
+      cifras: [["2013", "año de creación"], ["A y A1", "categorías de sus grupos en MinCiencias"]],
+      reconocimiento: "", contacto: "", web: "",
+      fuentes: [["ENTER.CO: el centro BIOS internacionaliza a Manizales", "https://www.enter.co/especiales/colombia-bringiton/el-centro-computacional-bios-internacionaliza-a-manizales/"], ["MinTIC: Manizales y el Centro de Operaciones de Ciberseguridad (jul. 2023)", "https://mintic.gov.co/portal/inicio/Sala-de-prensa/Noticias/276750:Manizales-sera-la-capital-mundial-de-la-ciberseguridad-Mauricio-Lizcano-Ministro-TIC"]]
     },
     {
       id: "CAL-07", corto: "Cenicafé", nodo: "Cenicafé – Centro Nacional de Investigaciones de Café", enfoque: "Agro global",

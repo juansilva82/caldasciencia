@@ -78,8 +78,7 @@ window.CC_CAP_VIEW = (function () {
   function ficha(D, n) {
     const T = D.tipos[n.tipo];
     const filas = [
-      ["Territorio", n.territorio + ", Caldas (Colombia)"], ["Tipo de actor", T.t], ["Líneas de capacidad", n.lineas.join("; ")],
-      ["Diferencial y articulación", n.diferencial], ["Servicios que ofrece", n.servicios], ["Cómo acceder", n.acceso],
+      ["Territorio", n.territorio + ", Caldas (Colombia)"], ["Tipo de actor", T.t], ["Servicios que ofrece", n.servicios], ["Cómo acceder", n.acceso],
       ["Infraestructura y equipos", n.infraestructura], ["Reconocimiento", n.reconocimiento],
       ["Contacto", n.contacto], ["Web", n.web ? `<a href="${esc(n.web)}" target="_blank" rel="noopener">${esc(n.web.replace(/^https?:\/\/(www\.)?/, ""))}</a>` : ""],
       ["Fuente de las cifras", D.fuente], ["Actualizado", D.actualizado]
@@ -97,6 +96,7 @@ window.CC_CAP_VIEW = (function () {
       <div class="cp-pl"><span>Aporta al Plan</span>${[...n.lin].sort((a, b) => +a.slice(2) - +b.slice(2)).map(c => `<a href="#plan" title="${esc(linNombre(c))}">${c}</a>`).join("")}</div>
       <details class="cp-det"><summary>Ver ficha completa</summary>
         <dl>${filas.map(([k, v]) => `<dt>${k}</dt><dd>${k === "Web" ? v : esc(v)}</dd>`).join("")}</dl>
+        ${(n.fuentes || []).length ? `<p class="cp-fu"><b>Fuentes consultadas</b>${n.fuentes.map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join("")}</p>` : ""}
       </details>
     </article>`;
   }
