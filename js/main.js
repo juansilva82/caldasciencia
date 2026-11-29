@@ -5,7 +5,7 @@
 "use strict";
 
 (function() {
-  const VIEWS = ["inicio", "cifras", "plan", "seguimiento", "contexto", "consulta", "resultados"];
+  const VIEWS = ["inicio", "cifras", "capacidades", "plan", "seguimiento", "contexto", "consulta", "resultados"];
   const HOME_ANCHORS = ["esencial", "proposito", "que-es", "diagnostico", "resultados-esperados", "ruta-construccion", "participacion", "objetivos", "ejes", "objeto"];
 
   function route() {
@@ -50,6 +50,9 @@
     }
     if (v === "plan" && window.CC_PLAN_VIEW) {
       window.CC_PLAN_VIEW.render();
+    }
+    if (v === "capacidades" && window.CC_CAP_VIEW) {
+      window.CC_CAP_VIEW.render();
     }
     if (v === "cifras" && window.CC_CIFRAS_VIEW) {
       window.CC_CIFRAS_VIEW.render();

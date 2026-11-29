@@ -10,6 +10,15 @@ window.CC_DEST = {
     dato:  { t: "Dato que sorprende", tp: "Datos que sorprenden", i: "?" }
   },
   items: [
+    { tipo: "dato", big: "3,1 M", titulo: "Registros de salud listos para la IA",
+      texto: "La Universidad de Caldas custodia el mayor inventario de datos de salud de SUMA; BIOS los procesa en el datacenter de FUTURA para modelos de inteligencia artificial.",
+      fuente: "Catálogo de Capacidades 2026", link: "#capacidades", vistas: ["capacidades"] },
+    { tipo: "dato", big: "1938", titulo: "Casi nueve décadas de datos del café",
+      texto: "Cenicafé investiga sin interrupción desde 1938 y conserva series de rendimiento, clima y fitosanidad que, con BIOS y FUTURA, alimentan el agrotech cafetero.",
+      fuente: "Catálogo de Capacidades 2026", link: "#capacidades", vistas: ["capacidades"] },
+    { tipo: "audaz", big: "8 nodos", titulo: "Un punto de entrada único al ecosistema",
+      texto: "Universidades, centros de investigación, un CDT y el Parque FUTURA reunidos en un catálogo común para formular proyectos de regalías y atraer cooperación.",
+      fuente: "FUTURA · SUMA · Gobernación", link: "#capacidades", vistas: ["capacidades", "plan"] },
     { tipo: "audaz", big: "PAL 244", titulo: "Manizales, Distrito Especial del Conocimiento",
       texto: "Un acto legislativo radicado en la Cámara daría a Manizales un régimen especial y un fondo de desarrollo distrital para la ciencia y la innovación, con acceso para Villamaría y los municipios vecinos, como hizo Medellín en 2021.",
       fuente: "Congreso", link: "#contexto", vistas: ["plan"] },
