@@ -226,7 +226,7 @@ window.CC_RESULTS = (function() {
     const ses = E.sesiones || new Set(A.map(a => a.ses)).size;
     const temas = Object.keys(T).map(k => [k, A.filter(a => (a.t || []).includes(k)).length]).filter(t => t[1]).sort((a, b) => b[1] - a[1]);
     const maxT = Math.max(1, ...temas.map(t => t[1]));
-    const PROD = { "P-01": "Diagnóstico", "P-02": "Brechas", "P-03": "Financiación", "P-04": "Líneas y metas", "P-05": "Iniciativas", "P-06": "Sistematización de entrevistas", "P-07": "Gobernanza", "P-08": "Seguimiento" };
+    const PROD = { "P-01": "Diagnóstico", "P-02": "Brechas", "P-03": "Financiación", "P-04": "Líneas y metas", "P-05": "Iniciativas", "P-06": "Plan para el CODECTI", "P-07": "Gobernanza", "P-08": "Seguimiento" };
     const prods = Object.keys(PROD).map(k => [k, A.filter(a => (a.productos || []).includes(k)).length]).filter(p => p[1]);
     const maxP = Math.max(1, ...prods.map(p => p[1]));
     const conH = H.filter(h => nH(h.k));

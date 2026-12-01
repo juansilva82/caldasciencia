@@ -45,7 +45,12 @@
 .sg-v { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; font-size: 11.5px; color: var(--muted); }
 .sg-v span { display: grid; gap: 2px; min-width: 0; }
 .sg-v b { font: 700 13px/1.25 var(--head); color: var(--navy); overflow-wrap: anywhere; }
-.sg-cal { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
+.sg-cal { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0; }
+.sg-hitos { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 10px; }
+.sg-hitos b { font-size: 15px; color: var(--teal); }
+.sg-hitos p { font-size: 14.5px; color: var(--ink, #1d2a3a); }
+.sg-niv h3 { margin: 6px 0 8px; font: 800 20px var(--head); color: var(--navy); }
+.sg-niv p { font-size: 14.5px; color: var(--muted); }
 .sg-cal li { padding: 16px 18px; border-top: 5px solid var(--teal); display: grid; gap: 4px; align-content: start; }
 .sg-cal li:nth-child(2n) { border-top-color: var(--lime); }
 .sg-cal b { font: 800 18px var(--head); color: var(--navy); }

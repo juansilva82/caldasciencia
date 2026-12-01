@@ -7,9 +7,9 @@
 window.CC_SEG_VIEW = (function () {
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const ST = {
-    senda:      { t: "En senda", c: "#2f8a4c", d: "85 % o más de lo esperado al corte" },
-    alerta:     { t: "Alerta", c: "#d39a1c", d: "Entre 70 % y 85 %" },
-    critico:    { t: "Crítico", c: "#b8432f", d: "Menos del 70 %; exige memoria explicativa y ruta de contingencia" },
+    senda:      { t: "En senda", c: "#2f8a4c", d: "90 % o más de lo esperado al corte" },
+    alerta:     { t: "Alerta", c: "#d39a1c", d: "Entre 70 % y 89 %" },
+    critico:    { t: "Crítico", c: "#b8432f", d: "Menos del 70 %; activa la alerta roja" },
     base:       { t: "Línea base levantada", c: "#17839f", d: "Primera medición; el semáforo empieza en el siguiente corte" },
     sinreporte: { t: "Sin reporte aún", c: "#9aa6b5", d: "Tiene línea base; espera su primer corte" },
     levantar:   { t: "Por levantar", c: "#c9b8b3", d: "No hay medición de partida" }
@@ -146,8 +146,8 @@ window.CC_SEG_VIEW = (function () {
           <div class="card"><span class="eyebrow">¿Cómo se calcula el semáforo?</span>
             <ul class="cx-met-l">
               <li>En cada corte se compara el valor reportado con el <b>valor esperado</b> en esa fecha, sobre una trayectoria lineal entre la línea base y la meta del corte siguiente (2027, 2030 o 2033).</li>
-              <li><b>Cumplimiento</b> = avance logrado desde la línea base ÷ avance esperado. En senda desde 85 %, alerta entre 70 % y 85 % y crítico por debajo del 70 %, como fija el P-04.</li>
-              <li>Una desviación mayor al 15 % exige memoria explicativa y ruta de contingencia del responsable de la línea.</li>
+              <li><b>Cumplimiento</b> = avance logrado desde la línea base ÷ avance esperado. En senda desde 90 %, alerta entre 70 % y 89 % y crítico por debajo del 70 %, como fija el tablero oficial del P-08.</li>
+              <li>Un indicador en rojo activa la <b>alerta roja</b>: aviso en máximo 48 horas, memoria explicativa y ruta de contingencia del responsable de la línea.</li>
               <li>Si el indicador no tenía línea base, su primera medición la establece y el semáforo empieza en el corte siguiente.</li>
             </ul>
           </div>
@@ -155,7 +155,23 @@ window.CC_SEG_VIEW = (function () {
             <ul class="sg-risk">${S.riesgos.map(r => `<li><b class="${r[2] >= 16 ? "hi" : r[2] >= 12 ? "md" : ""}">${esc(r[0])}</b><div><strong>${esc(r[1])}</strong><span>${esc(r[3])}</span></div><em title="Probabilidad × impacto">${r[2]}</em></li>`).join("")}</ul>
           </div>
         </div>
-        <p class="cf-src">Fuente: ${esc(P.fuentes.p04)}, capítulos 5 y 8. El modelo de gobernanza (P-07) y el tablero oficial (P-08) están en construcción; esta vista se ajustará a ellos.</p>
+        <p class="cf-src">Fuentes: P-08 · Tablero de indicadores, protocolo de reporte y seguimiento; ${esc(P.fuentes.p04)}, capítulos 5 y 8. El tablero oficial suma 40 indicadores: los 37 de esta vista, el Índice de Competitividad de Ciudades y dos cuya línea base se levanta antes del 30 de junio de 2027.</p>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="sg-h4">
+      <div class="wrap">
+        <div class="shead"><span class="n">03</span><div><h2 id="sg-h4">Quién decide, quién hace y quién verifica</h2><p>Modelo de gobernanza del Plan en tres niveles, sin instancias paralelas al CODECTI</p></div></div>
+        <div class="grid3 sg-niv">${(S.niveles || []).map(n => `<div class="card"><span class="eyebrow">Nivel ${esc(n[0])} · ${esc(n[2])}</span><h3>${esc(n[1])}</h3><p>${esc(n[3])}</p></div>`).join("")}</div>
+        <p class="cf-src">Fuente: P-07 · Modelo de gobernanza institucional del Plan de Acción (noviembre de 2026). Incluye matriz de responsables por línea (RACI), seis rutas de decisión y calendario anual.</p>
+      </div>
+    </section>
+
+    <section class="band white" aria-labelledby="sg-h5">
+      <div class="wrap">
+        <div class="shead"><span class="n">04</span><div><h2 id="sg-h5">Hoja de ruta 2027</h2><p>Ocho hitos institucionales para arrancar la implementación del Plan</p></div></div>
+        <ol class="sg-cal sg-hitos">${(S.hitos2027 || []).map((h, i) => `<li><b>${i + 1}. ${esc(h[0])}</b><p>${esc(h[1])}</p></li>`).join("")}</ol>
+        <p class="cf-src">Fuente: P-09 · Informe final del convenio y hoja de ruta de implementación 2027 (noviembre de 2026), tabla 5.2. La hoja de ruta trimestral detalla los hitos de cada una de las 14 líneas.</p>
       </div>
     </section>`;
 
