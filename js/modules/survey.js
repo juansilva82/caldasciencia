@@ -21,7 +21,7 @@ window.CC_SURVEY = (function() {
       actor: "", actorOtro: "", subregiones: [], codecti: "", conocia: "", misiones: [],
       priorizadas: ["", "", ""], // Las 3 líneas seleccionadas
       lineas: {}, nuevas: [], nuevaOtra: "", p1c: "",
-      metas: [{}, {}, {}],
+      metas: [{}, {}, {}], p2sub: [], p2pob: [], p2pobOtra: "",
       tieneProyectos: null, // "si" | "no" | null
       proyectos: [{ fuentes: [] }, { fuentes: [] }],
       barreras: [], barreraOtra: "",
@@ -38,6 +38,7 @@ window.CC_SURVEY = (function() {
 
   let F = Object.assign(blank(), lsGet(DKEY) || {});
   if (!Array.isArray(F.priorizadas)) F.priorizadas = ["", "", ""];
+  ["p2sub", "p2pob"].forEach(k => { if (!Array.isArray(F[k])) F[k] = []; });
   let step = 0;
 
   function save() {
