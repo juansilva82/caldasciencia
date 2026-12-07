@@ -33,6 +33,7 @@
   <link rel="stylesheet" href="css/proposito.css">
   <link rel="stylesheet" href="css/capacidades.css">
   <link rel="stylesheet" href="css/i18n.css">
+  <link rel="stylesheet" href="css/reportar.css">
   <script src="js/i18n.js"></script>
 </head>
 <body>
@@ -665,7 +666,7 @@
 
     <!-- ================= VISTA: TABLERO DE SEGUIMIENTO ================= -->
     <div id="v-seguimiento" data-view hidden>
-      <div class="vhead img" style="--vimg:url(img/caldas-biointeligente.jpg)">
+      <div class="vhead img" style="--vimg:url(/img/caldas-biointeligente.jpg)">
         <div class="wrap">
           <span class="eyebrow">Rendición de cuentas · Ordenanza 952, art. 11</span>
           <h1>Tablero de seguimiento del Plan</h1>
@@ -676,9 +677,21 @@
       <div id="sgBody"></div>
     </div>
 
+    <!-- ================= VISTA: REPORTE DE INDICADORES (responsables) ================= -->
+    <div id="v-reportar" data-view hidden>
+      <div class="vhead img" style="--vimg:url(/img/caldas-biointeligente.jpg)">
+        <div class="wrap">
+          <span class="eyebrow">Seguimiento del Plan · Acceso de responsables</span>
+          <h1>Reporte de indicadores</h1>
+          <p>Espacio para que los responsables de cada línea reporten sus indicadores en cada corte y la Unidad de CTeI los valide antes de publicarlos en el tablero.</p>
+        </div>
+      </div>
+      <div id="rpBody"></div>
+    </div>
+
     <!-- ================= VISTA: EL PLAN DE ACCIÓN 2026-2033 ================= -->
     <div id="v-plan" data-view hidden>
-      <div class="vhead img" style="--vimg:url(img/ciencia-territorio.jpg)">
+      <div class="vhead img" style="--vimg:url(/img/ciencia-territorio.jpg)">
         <div class="wrap">
           <span class="eyebrow">Plan de Acción reformulado · 2026-2033</span>
           <h1>El Plan: metas, proyectos y la voz del ecosistema</h1>
@@ -704,7 +717,7 @@
     </div>
 
     <div id="v-cifras" data-view hidden>
-      <div class="vhead img" style="--vimg:url(img/red-conocimiento.jpg)">
+      <div class="vhead img" style="--vimg:url(/img/red-conocimiento.jpg)">
         <div class="wrap">
           <span class="eyebrow">Línea base y diagnóstico de brechas</span>
           <h1>Caldas en cifras de ciencia, tecnología e innovación</h1>
@@ -716,7 +729,7 @@
     </div>
 
     <div id="v-pais" data-view hidden>
-      <div class="vhead img" style="--vimg:url(img/ciencia-territorio.jpg)">
+      <div class="vhead img" style="--vimg:url(/img/ciencia-territorio.jpg)">
         <div class="wrap">
           <span class="eyebrow">Balance nacional de la CTeI 2021-2026</span>
           <h1>Colombia, el Eje Cafetero y Caldas</h1>
@@ -757,7 +770,7 @@
 
     <!-- ================= VISTA 4: RESULTADOS EN VIVO ================= -->
     <div id="v-resultados" data-view hidden>
-      <div class="vhead img" style="--vimg:url(img/invernadero-ciencia.jpg)">
+      <div class="vhead img" style="--vimg:url(/img/invernadero-ciencia.jpg)">
         <div class="wrap">
           <span class="eyebrow">Resultados Agregados en Vivo</span>
           <h1>Consenso del Ecosistema de CTeI</h1>
@@ -792,6 +805,7 @@
 
       <div class="right">
         <span id="syncState">Conectando…</span>
+        <span><a class="linkbtn" href="#reportar">Reporte de indicadores (responsables)</a></span>
         <span><button type="button" class="linkbtn" id="adminToggle">Acceso administrador</button></span>
         <span class="admin" id="adminBox">
           <input type="password" id="adminKey" placeholder="Clave de administrador" autocomplete="current-password">
@@ -823,6 +837,7 @@
   <script src="js/modules/pais.js"></script>
   <script src="js/modules/plan.js"></script>
   <script src="js/modules/seguimiento.js"></script>
+  <script src="js/modules/reportar.js"></script>
   <script src="js/modules/destacados.js"></script>
   <script src="js/modules/capacidades.js"></script>
   <script src="js/main.js"></script>

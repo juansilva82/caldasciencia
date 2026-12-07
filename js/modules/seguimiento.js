@@ -15,13 +15,48 @@ window.CC_SEG_VIEW = (function () {
     levantar:   { t: "Por levantar", c: "#c9b8b3", d: "No hay medición de partida" }
   };
   const LB = { cert: ["A certificar", "#d39a1c"], lev: ["Por levantar", "#b8432f"], propia: ["Fuente propia", "#2f8a4c"], ok: ["Certificada", "#17839f"] };
-  let done = false;
+  let done = false, cargado = false, fuenteDatos = "";
+  let BASE = null; // mediciones y cortes escritos a mano en data-seguimiento.js
+
+  /** Trae del servidor las mediciones aprobadas por la Unidad de CTeI y recalcula el tablero. */
+  async function cargar(force) {
+    const S = window.CC_SEG;
+    if (!S || (cargado && !force)) return;
+    cargado = true;
+    if (!BASE) BASE = { mediciones: JSON.parse(JSON.stringify(S.mediciones || {})), cortes: (S.cortes || []).slice() };
+    let lista = null;
+    try {
+      if (window.CC_REP && window.CC_REP.DEMO) { lista = window.CC_REP.demoPublico(); fuenteDatos = "demo"; }
+      else {
+        const API = ((window.CC_CONFIG || {}).apiUrl || "").trim();
+        if (!API) return;
+        const r = await fetch(API + (API.includes("?") ? "&" : "?") + "action=seg_public", { cache: "no-store" });
+        const j = await r.json();
+        if (!j || !Array.isArray(j.mediciones)) return;
+        lista = j.mediciones; fuenteDatos = "servidor";
+      }
+    } catch (e) { return; }
+    const med = JSON.parse(JSON.stringify(BASE.mediciones)), fechas = new Set(BASE.cortes.map(c => c.fecha));
+    lista.forEach(m => {
+      if (!m || !m.key || !/^\d{4}-\d{2}-\d{2}$/.test(String(m.fecha)) || !isFinite(+m.valor)) return;
+      (med[m.key] = med[m.key] || []).push({ fecha: m.fecha, valor: +m.valor, fuente: m.fuente || "", nota: m.nota || "" });
+      fechas.add(m.fecha);
+    });
+    S.mediciones = med;
+    S.cortes = [...fechas].sort().map(f => BASE.cortes.find(c => c.fecha === f) || { fecha: f, acta: "Datos validados por la Unidad de CTeI" });
+    const prox = [...fechas].sort().pop();
+    if (prox && prox >= S.proximoCorte) { const y = +prox.slice(0, 4); S.proximoCorte = prox.endsWith("06-30") ? y + "-12-31" : (y + 1) + "-06-30"; }
+    done = false;
+    const v = document.getElementById("v-seguimiento");
+    if (v && !v.hidden) render();
+  }
 
   // "$1.850 M (2022)" → 1850 · "12,4 % (2022)" → 12.4 · "< 15 min" → 15 · "Por levantar" → null
   const num = s => { const m = String(s).replace(/\((?:\d{4}).*?\)/g, "").match(/-?\d[\d.]*(?:,\d+)?/); return m ? parseFloat(m[0].replace(/\./g, "").replace(",", ".")) : null; };
   const yearOf = s => { const m = String(s).match(/\((\d{4})/); return m ? +m[1] : null; };
   const t = d => new Date(d + "T12:00:00").getTime();
-  const fdate = d => new Date(d + "T12:00:00").toLocaleDateString("es-CO", { day: "numeric", month: "long", year: "numeric" });
+  const LOC = window.CC_LANG === "en" ? "en-US" : "es-CO";
+  const fdate = d => new Date(d + "T12:00:00").toLocaleDateString(LOC, { day: "numeric", month: "long", year: "numeric" });
   const fnum = v => v == null ? "–" : Number(v).toLocaleString("es-CO", { maximumFractionDigits: 1 });
 
   // Las 14 líneas más el grupo de macro-indicadores departamentales (P-04, tabla 5.1): 37 indicadores
@@ -77,7 +112,9 @@ window.CC_SEG_VIEW = (function () {
 
   function render() {
     const P = window.CC_PLAN, S = window.CC_SEG, el = document.getElementById("sgBody");
-    if (!P || !S || !el || done) return;
+    if (!P || !S || !el) return;
+    if (!cargado) cargar();
+    if (done) return;
     done = true;
     const X = indicadores(), N = X.length;
     const cnt = k => X.filter(x => x.estado === k).length, cntLB = k => X.filter(x => x.lb === k).length;
@@ -89,9 +126,11 @@ window.CC_SEG_VIEW = (function () {
     el.innerHTML = `
     <section class="band white" aria-labelledby="sg-h1">
       <div class="wrap">
+        ${fuenteDatos === "demo" ? `<p class="rp-demo-bar">Modo de demostración · el tablero muestra datos de prueba de este navegador</p>` : ""}
         <div class="sg-banner ${ultimo ? "ok" : ""}">
-          <div><b>${ultimo ? `Último corte reportado: ${fdate(ultimo.fecha)}` : "Aún no hay cortes reportados"}</b>
-          <span>${ultimo ? esc(ultimo.acta || "") : `El Plan está en validación del CODECTI. El primer corte de seguimiento es el ${fdate(S.proximoCorte)}; mientras tanto, el tablero muestra la línea base y las metas de cada indicador.`}</span></div>
+          <div><b>${ultimo ? `<span>Último corte reportado:</span> <span>${fdate(ultimo.fecha)}</span>` : "Aún no hay cortes reportados"}</b>
+          <span>${ultimo ? esc(ultimo.acta || "") : `<span>El Plan está en validación del CODECTI. El primer corte de seguimiento es el</span> <span>${fdate(S.proximoCorte)}</span><span>; mientras tanto, el tablero muestra la línea base y las metas de cada indicador.</span>`}</span></div>
+          <a class="sg-rep" href="#reportar">¿Es responsable de una línea? Reporte sus indicadores →</a>
           ${dias > 0 ? `<div class="sg-count"><b>${dias.toLocaleString("es-CO")}</b><span>días para el próximo corte</span></div>` : ""}
         </div>
         <div class="grid4">
@@ -119,7 +158,7 @@ window.CC_SEG_VIEW = (function () {
         <div class="shead"><span class="n">01</span><div><h2 id="sg-h2">Indicador por indicador</h2><p>Línea base, metas y último valor reportado de cada línea de la Ordenanza 952</p></div></div>
         <div class="sg-tools">
           <div class="pl-filt" role="group" aria-label="Filtrar por misión"><button type="button" class="on" data-m="">Todas</button>${Object.entries(P.misiones).map(([k, M]) => `<button type="button" data-m="${k}" style="--c:${M.c}"><i></i>${esc(M.t)}</button>`).join("")}</div>
-          <label class="pl-sel">Estado <select id="sgEst"><option value="">Todos</option>${ordenEst.map(k => `<option value="${k}">${ST[k].t}</option>`).join("")}</select></label>
+          <label class="pl-sel">Semáforo <select id="sgEst"><option value="">Todos</option>${ordenEst.map(k => `<option value="${k}">${ST[k].t}</option>`).join("")}</select></label>
         </div>
         <p class="sg-key"><span><i class="b"></i>Línea base</span><span><i class="m"></i>Metas 2027 · 2030 · 2033</span><span><i class="v"></i>Último valor</span></p>
         <div class="sg-ls">${grupos().map(l => {
@@ -128,9 +167,9 @@ window.CC_SEG_VIEW = (function () {
             <header><b>${esc(l.c)}</b><h3>${esc(l.n)}</h3><span>${esc(l.r)} · reporte ${esc(l.rep.toLowerCase())}</span></header>
             ${xs.map(x => `<div class="sg-i" data-e="${x.estado}">
               <span class="sg-dot" style="background:${ST[x.estado].c}" title="${ST[x.estado].t}"></span>
-              <div class="sg-n"><b>${esc(x.i[1])}</b><small><span class="pl-niv ${x.i[0]}">${x.i[0] === "P" ? "Producto" : x.i[0] === "M" ? "Impacto" : "Resultado"}</span> <span style="color:${LB[x.lb][1]}">${LB[x.lb][0]}</span>${x.ult ? ` · Último reporte: ${fdate(x.ult.fecha)}` : ""}</small></div>
+              <div class="sg-n"><b>${esc(x.i[1])}</b><small><span class="pl-niv ${x.i[0]}">${x.i[0] === "P" ? "Producto" : x.i[0] === "M" ? "Impacto" : "Resultado"}</span> <span style="color:${LB[x.lb][1]}">${LB[x.lb][0]}</span>${x.ult ? ` · <span>Último reporte:</span> <span>${fdate(x.ult.fecha)}</span>${x.ult.fuente ? ` · <span>Fuente:</span> <span>${esc(x.ult.fuente)}</span>` : ""}` : ""}</small></div>
               ${track(x)}
-              <div class="sg-v"><span>Base<b>${esc(x.i[2])}</b></span><span>Último<b>${x.ult ? fnum(x.ult.valor) : "–"}</b></span><span>Meta 2027<b>${esc(x.i[3])}</b></span><span>Estado<b style="color:${ST[x.estado].c}">${ST[x.estado].t}${x.pct != null ? ` · ${Math.round(x.pct)} %` : ""}</b></span></div>
+              <div class="sg-v"><span>Base<b>${esc(x.i[2])}</b></span><span>Último<b>${x.ult ? fnum(x.ult.valor) : "–"}</b></span><span>Meta 2027<b>${esc(x.i[3])}</b></span><span>Semáforo<b style="color:${ST[x.estado].c}"><span>${ST[x.estado].t}</span>${x.pct != null ? ` · ${Math.round(x.pct)} %` : ""}</b></span></div>
             </div>`).join("")}
           </article>`;
         }).join("")}</div>
@@ -196,5 +235,5 @@ window.CC_SEG_VIEW = (function () {
     return { total: X.length, reportados: X.filter(x => x.ult).length, porCertificar: X.filter(x => x.lb === "cert" || x.lb === "lev").length, proximo: window.CC_SEG.proximoCorte };
   }
 
-  return { render, resumen, _indicadores: indicadores };
+  return { render, resumen, cargar, _indicadores: indicadores };
 })();

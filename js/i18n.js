@@ -44,7 +44,13 @@
   function tr(raw) {
     if (!EN || !raw) return null;
     var core = raw.replace(/\s+/g, " ").trim();
-    if (!core || !/[A-Za-zÁÉÍÓÚáéíóúÑñ]/.test(core)) return null;
+    if (!core) return null;
+    if (!/[A-Za-zÁÉÍÓÚáéíóúÑñ]/.test(core)) {
+      // Cifras sueltas ("10.331,2", "+8,5 %"): solo se ajusta el formato numérico
+      if (!/\d[.,]\d/.test(core)) return null;
+      var c2 = raw.replace(NUM, fmtNum);
+      return c2 === raw ? null : c2;
+    }
     var nums = [];
     var key = core.replace(NUM, function (m) { nums.push(m); return "{n}"; });
     var t = EN[key];
